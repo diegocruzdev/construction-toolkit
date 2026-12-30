@@ -13,6 +13,12 @@ test('all six tabs render and APU can be imported into a local budget',()=>{
  const source=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8').match(/<script>\s*([\s\S]*?)<\/script>/)[1];
  vm.runInContext(source,ctx);
  assert.equal(els.tabs.children.length,6);
+ assert.equal(els.editor.querySelectorAll('details').length,2);
+ assert.ok(els.editor.querySelectorAll('details').every(x=>x.open===false));
+ vm.runInContext("state.wall.openingRows=[{type:'door',width:.9,height:2.1,count:1}];calculate()",ctx);
+ assert.ok(Math.abs(vm.runInContext('state.wall.openings',ctx)-1.89)<1e-9);
+ vm.runInContext("state.wall.openingMode='manual';state.wall.manualOpeningArea=2.5;calculate()",ctx);
+ assert.equal(vm.runInContext('state.wall.openings',ctx),2.5);
  for(let i=0;i<6;i++){els.tabs.children[i].click();assert.ok(els.output.children.length>0);}
  vm.runInContext("mode='apu';state.apu.name='Muro';state.apu.projectQty=3;state.apu.items=[{name:'Block',category:'material',unit:'pza',qty:2,price:50}];render();addApuToBudget(Toolkit.apu(state.apu.items,state.apu,state.apu.projectQty))",ctx);
  const saved=JSON.parse(mem.get('construction-toolkit-projects-v1'));
