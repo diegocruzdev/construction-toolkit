@@ -2,7 +2,7 @@
 
 Free, open-source quantity takeoff and unit price analysis tools for architects, contractors and architecture students. Herramientas gratuitas de cuantificación de obra y análisis de precios unitarios (APU).
 
-## v0.5
+## v0.6
 
 - Español / English. Responsive web interface.
 - Masonry: gross/net wall area, disjoint deductions for openings, columns and beams, real unit dimensions and joint width, rounded purchase quantities, geometric wet mortar estimate.
@@ -14,11 +14,11 @@ Free, open-source quantity takeoff and unit price analysis tools for architects,
 
 ## Simple masonry calculator / Muros y blocks
 
-The default calculator now asks for wall length, wall height, masonry unit format, optional unit price and extra material percentage. Optional expandable sections keep technical settings available without requiring them for a solid wall.
+The default calculator now asks for wall length, wall height, actual masonry unit dimensions (length, height and thickness) and joint width, optional unit price and extra material percentage. Optional expandable sections keep technical settings available without requiring them for a solid wall.
 
 - Doors and windows: add each group by width, height and count, or enter a total area directly. Only the selected method is deducted.
-- Advanced settings: manually exclude columns/castillos and beams/dalas, adjust actual unit dimensions, joint and mortar settings, and change currency.
-- Nominal block presets assume illustrative 39 × 19 cm actual face dimensions plus a 1 cm joint for a 40 × 20 cm module. Verify actual supplier dimensions. The selected dimensions and joint are shown in the form; all previous technical options remain editable.
+- Advanced settings: manually exclude columns/castillos and beams/dalas, adjust mortar settings, and change currency.
+- No predefined unit sizes. Wall and piece dimensions start empty; enter actual dimensions without joints. Concrete and surface dimensions also start empty. The joint width and waste defaults remain editable.
 - If no unit or mortar price is provided, the calculator indicates that a price is needed instead of suggesting a zero-cost estimate.
 
 ## Projects and budgets / Proyectos y presupuestos
@@ -34,7 +34,7 @@ The default calculator now asks for wall length, wall height, masonry unit forma
 
 The catalog in `catalog.js` contains public list prices in MXN, accessed on 2026-12-30 from a supplier that advertises sales to Mexico City and The Home Depot México's online catalog. Each entry links to its product or source listing. Local references are tagged separately from national online prices that require confirmation in CDMX. The lookup date is not the vendor's date of last update. These are indicative, source-specific prices, not market averages or guaranteed quotes. Check availability, final price, freight, volume discounts and whether dimensions are nominal or actual.
 
-Prices can be transferred to the masonry calculator or added as material resources to unit pricing (APU). Bag prices are not converted to wet-mortar volume. Catalog geometry is illustrative. When using catalog prices already including VAT or with unconfirmed tax status, check the cost and tax basis before applying an additional tax rate.
+Prices can be transferred to the masonry calculator or added as material resources to unit pricing (APU). Bag prices are not converted to wet-mortar volume. Catalog imports only the price, never the dimensions. When using catalog prices already including VAT or with unconfirmed tax status, check the cost and tax basis before applying an additional tax rate.
 
 For now, updates are curated and require a new data revision; no live API or web scraper is implemented. Steel prices preserve the listed tonne unit; approximate piece equivalents divide by the supplier's approximate number of rods per tonne and are not retail-piece quotations. Review the references periodically, update the exact source links and consultation date, and run the tests. If an authorized supplier feed becomes available, it can replace this snapshot after validation.
 

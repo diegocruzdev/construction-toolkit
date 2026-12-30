@@ -7,7 +7,7 @@ test('unique IDs and complete price references',()=>{
  for(const x of catalog.entries){assert.ok(x.es && x.en && x.unitEs && x.unitEn && x.source);assert.ok(Number.isFinite(x.price) && x.price>0);assert.equal(x.currency,'MXN');assert.ok(x.vatIncluded===true || x.vatIncluded===null);assert.ok(['cdmx','coapa','online'].includes(x.scope));assert.equal(new URL(x.url).protocol,'https:');}
 });
 test('masonry price references preserve expected unit of sale',()=>{
- for(const x of catalog.entries.filter(i=>i.wall)){assert.equal(x.unitEs,'pza');assert.ok(x.wall.length>0 && x.wall.height>0 && x.wall.thickness>0);}
+ for(const x of catalog.entries.filter(i=>i.masonry)){assert.equal(x.unitEs,'pza');assert.equal(x.masonry,true);assert.equal(x.wall,undefined);}
 });
 test('mortar bag is never labeled as wet mortar volume',()=>assert.equal(catalog.entries.find(x=>x.id==='mortar').unitEs,'saco 50 kg'));
 

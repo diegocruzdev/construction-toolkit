@@ -15,6 +15,16 @@ test('all six tabs render and APU can be imported into a local budget',()=>{
  assert.equal(els.tabs.children.length,6);
  assert.equal(els.editor.querySelectorAll('details').length,2);
  assert.ok(els.editor.querySelectorAll('details').every(x=>x.open===false));
+ assert.ok(vm.runInContext("['length','height','pieceLength','pieceHeight','thickness'].every(k=>Number.isNaN(state.wall[k]))",ctx));
+ assert.equal(els.editor.querySelectorAll('input').filter(x=>x.value==='').length,5);
+ assert.ok(!('preset' in vm.runInContext('state.wall',ctx)));
+ assert.equal(els.output.children[1].textContent,'Introduce las medidas para calcular.');
+ vm.runInContext("Object.assign(state.wall,{length:9,height:2.6,pieceLength:39,pieceHeight:19,thickness:12});calculate()",ctx);
+ assert.equal(vm.runInContext('Toolkit.masonry(state.wall).pieces',ctx),308);
+ els.tabs.children[4].click();
+ els.editor.querySelectorAll('button').find(b=>b.textContent==='Usar precio en muros').click();
+ assert.equal(vm.runInContext('state.wall.piecePrice',ctx),17.42);
+ assert.deepEqual(Array.from(vm.runInContext('[state.wall.length,state.wall.height,state.wall.pieceLength,state.wall.pieceHeight,state.wall.thickness]',ctx)),[9,2.6,39,19,12]);
  vm.runInContext("state.wall.openingRows=[{type:'door',width:.9,height:2.1,count:1}];calculate()",ctx);
  assert.ok(Math.abs(vm.runInContext('state.wall.openings',ctx)-1.89)<1e-9);
  vm.runInContext("state.wall.openingMode='manual';state.wall.manualOpeningArea=2.5;calculate()",ctx);
