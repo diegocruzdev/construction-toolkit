@@ -8,23 +8,42 @@
 <header><div class="top"><span class="brand">CONSTRUCTION TOOLKIT</span><div><select id="language" class="language" aria-label="Idioma / Language"><option value="es">Español</option><option value="en">English</option></select></div></div><h1 id="title"></h1><p id="intro"></p></header>
 <main><nav id="tabs" aria-label="Calculadoras / Calculators"></nav><div class="layout"><section class="panel" id="editor"></section><section class="panel result" aria-live="polite" id="output"></section></div><footer><span id="footer"></span> · <a href="https://github.com/diegocruzdev/construction-toolkit" id="repo"></a></footer></main>
 <script src="calc.js"></script>
+<script src="catalog.js"></script>
 <script>
 'use strict';
 const T=(es,en)=>[es,en],dict={
 title:T('Cuantificación y precios unitarios','Quantity takeoff & unit pricing'),intro:T('Herramientas de estimación para arquitectos, contratistas y estudiantes.','Estimation tools for architects, contractors and architecture students.'),
 wall:T('Mampostería','Masonry'),concrete:T('Concreto','Concrete'),surface:T('Superficies','Finishes'),apu:T('Análisis de precios unitarios','Unit price analysis'),
 length:T('Longitud (m)','Length (m)'),height:T('Altura (m)','Height (m)'),width:T('Ancho (m)','Width (m)'),depth:T('Espesor (cm)','Thickness (cm)'),count:T('Elementos iguales','Identical elements'),openings:T('Vanos (m²)','Openings (m²)'),columns:T('Castillos excluidos (m²)','Excluded columns (m²)'),beams:T('Dalas excluidas (m²)','Excluded beams (m²)'),pieceLength:T('Longitud real de pieza (cm)','Actual unit length (cm)'),pieceHeight:T('Altura real de pieza (cm)','Actual unit height (cm)'),thickness:T('Espesor del muro (cm)','Wall thickness (cm)'),joint:T('Junta (cm)','Joint (cm)'),waste:T('Desperdicio (%)','Waste (%)'),mortarWaste:T('Desperdicio de mortero (%)','Mortar waste (%)'),contact:T('Contacto efectivo de mortero (%)','Effective mortar contact (%)'),piecePrice:T('Precio por pieza','Price per unit'),mortarPrice:T('Precio de mortero por m³','Mortar price per m³'),priceM3:T('Precio por m³','Price per m³'),priceM2:T('Precio por m²','Price per m²'),excluded:T('Área excluida (m²)','Excluded area (m²)'),
-preset:T('Formato de referencia (dimensiones reales)','Reference format (actual dimensions)'),custom:T('Personalizado','Custom'),presetBlock:T('Bloque de 39 × 19 cm','39 × 19 cm block'),presetBrick:T('Ladrillo de 24 × 12 cm','24 × 12 cm brick'),presetNote:T('Medidas ilustrativas: confirma las dimensiones reales con tu proveedor.','Illustrative sizes: confirm actual dimensions with your supplier.'),
+preset:T('Formato de referencia (dimensiones reales)','Reference format (actual dimensions)'),custom:T('Personalizado','Custom'),presetBlock:T('Bloque de 39 × 19 cm','39 × 19 cm block'),presetBrick:T('Ladrillo de 24 × 6 cm','24 × 6 cm brick'),presetNote:T('Medidas ilustrativas: confirma las dimensiones reales con tu proveedor.','Illustrative sizes: confirm actual dimensions with your supplier.'),
 wallNote:T('Los vanos, castillos y dalas deben ser áreas sin traslape. El mortero es una aproximación geométrica; 100% supone juntas llenas en todo el espesor. Ajusta el contacto efectivo al tipo de pieza y a la aplicación real. No incluye castillos, dalas, grout ni acabado.','Openings, columns and beams must be non-overlapping areas. Mortar is a geometric approximation; 100% assumes full-depth filled joints. Adjust effective contact to the unit type and actual application. Excludes columns, beams, grout and finishes.'),
 concreteNote:T('Aplica a elementos rectangulares. No diseña mezclas, resistencia ni refuerzo.','For rectangular elements. Does not design mixes, strength or reinforcement.'),
 surfaceNote:T('Área rectangular menos exclusiones, con desperdicio configurable.','Rectangular area less exclusions, with adjustable waste.'),
 result:T('Resultado estimado','Estimated result'),pieces:T('piezas','units'),gross:T('Área bruta','Gross area'),net:T('Área neta','Net area'),netVolume:T('Volumen neto','Net volume'),basePieces:T('Piezas teóricas sin desperdicio','Theoretical units before waste'),mortar:T('Mortero húmedo estimado','Estimated wet mortar'),cost:T('Costo de materiales','Materials cost'),print:T('Imprimir / guardar PDF','Print / save PDF'),send:T('Enviar cantidades a APU','Send quantities to unit pricing'),
 name:T('Concepto','Work item'),unit:T('Unidad del concepto','Work unit'),projectQty:T('Cantidad de obra','Work quantity'),currency:T('Moneda (sin conversión automática)','Currency (no exchange conversion)'),resources:T('Insumos por unidad de obra','Resources per work unit'),resource:T('Insumo','Resource'),category:T('Categoría','Category'),material:T('Material','Material'),labor:T('Mano de obra','Labor'),equipment:T('Equipo','Equipment'),other:T('Otros','Other'),uom:T('Unidad','Unit'),qty:T('Cantidad por unidad','Quantity per work unit'),price:T('Precio unitario','Unit cost'),remove:T('Eliminar','Remove'),add:T('Agregar insumo','Add resource'),indirect:T('Indirectos (%)','Overhead (%)'),profit:T('Utilidad (%)','Profit (%)'),tax:T('Impuesto (%)','Tax (%)'),direct:T('Costo directo','Direct cost'),subtotal:T('Subtotal sin impuesto','Subtotal before tax'),unitPrice:T('Precio unitario total','Total unit price'),projectTotal:T('Importe de obra','Work amount'),apuNote:T('Indirectos sobre costo directo; utilidad sobre directo más indirectos; impuesto sobre el subtotal. Los porcentajes son editables; no representan una norma fiscal ni un contrato específico. Captura rendimientos y precios reales. Las cantidades transferidas promedian el desperdicio y el redondeo del proyecto original.','Overhead applied to direct cost; profit to direct plus overhead; tax to the subtotal. Rates are editable and do not represent a specific tax rule or contract. Enter actual productivity and prices. Imported quantities average the original project’s waste and rounding.'),
 blocks:T('Bloques / ladrillos','Masonry units'),mortarItem:T('Mortero húmedo','Wet mortar'),concreteItem:T('Concreto','Concrete'),surfaceItem:T('Recubrimiento','Finish material'),defaultName:T('Concepto de obra','Work item'),blank:T('Nuevo insumo','New resource'),noPrices:T('Precios de referencia no incluidos; captura tus propios costos.','No reference prices are supplied; enter your own costs.'),
-footer:T('v0.2 · Estimaciones preliminares. No sustituye planos, especificaciones ni revisión profesional.','v0.2 · Preliminary estimates. Does not replace drawings, specifications or professional review.'),repo:T('Código y colaboración','Source & contributions'),
+footer:T('v0.3 · Estimaciones preliminares. No sustituye planos, especificaciones ni revisión profesional.','v0.3 · Preliminary estimates. Does not replace drawings, specifications or professional review.'),repo:T('Código y colaboración','Source & contributions'),
 dimensions:T('Ingresa dimensiones positivas.','Enter positive dimensions.'),range:T('Ingresa valores no negativos y finitos.','Enter finite, non-negative values.'),contactError:T('El contacto debe estar entre 0 y 100%.','Contact must be between 0 and 100%.'),netError:T('Las exclusiones deben ser menores que el área total.','Exclusions must be smaller than the total area.'),countError:T('La cantidad de elementos debe ser un entero positivo.','Element count must be a positive integer.'),invalid:T('Completa todos los campos numéricos con valores válidos.','Complete all numerical fields with valid values.'),confirmTransfer:T('Esto reemplazará el concepto y los insumos de tu APU actual. ¿Continuar?','This will replace your current work item and resources. Continue?')
 };
 let lang='es',mode='wall',currency='MXN';
+Object.assign(dict,{
+catalog:T('Catálogo CDMX','Mexico City price catalog'),
+catalogNotice:T('Precios tentativos de Ciudad de México (MXN), consultados el 30/12/2026. Son referencias de un proveedor con IVA incluido, no cotización ni promedio de mercado. Verifica fecha, disponibilidad, especificación, flete y precio final directamente con el proveedor.','Indicative Mexico City prices (MXN), accessed Dec 30, 2026. Single-supplier references including VAT, not quotations or market averages. Confirm date, availability, specifications, delivery and final price with supplier.'),
+useWall:T('Usar en mampostería','Use in masonry'),
+addApu:T('Agregar a APU','Add to unit pricing'),
+catalogRef:T('Ver precio y fuente','View price and source'),
+catalogPrice:T('Precio por unidad de venta','Price per sales unit'),
+catalogSource:T('Fuente','Source'),
+catalogFilter:T('Buscar material','Search material'),
+catalogEmpty:T('No hay resultados.','No matching materials.'),
+catalogCurrency:T('El catálogo está en MXN. Cambia la moneda del presupuesto manualmente antes de importar precios; no se convierten automáticamente.','Catalog prices are in MXN. Change the estimate currency manually before importing; no automatic conversion.'),
+confirmWall:T('Se cargará el precio y una geometría ilustrativa de la pieza. Confirma las dimensiones reales con el proveedor y ajusta la junta según tu proyecto. ¿Continuar?','The price and illustrative unit geometry will be loaded. Confirm actual dimensions with the supplier and adjust the joint for your project. Continue?'),
+taxWarning:T('Hay precios de catálogo que ya incluyen IVA. Revisa la base de cada insumo antes de sumar impuestos al APU para evitar duplicarlos.','Some catalog prices already include VAT. Review each resource cost basis before adding tax to avoid double-counting.'),
+catalogBasis:T('Precio de lista con IVA incluido','List price includes VAT'),
+priceLoaded:T('Precio de catálogo importado con IVA incluido. Puedes editarlo; revisa si corresponde a la base fiscal de tu presupuesto.','Catalog price imported including VAT. You can edit it; review whether it matches your estimate tax basis.'),
+catalogCount:T('Materiales de referencia','Reference materials'),
+ catalogStale:T('Han pasado más de 30 días desde la consulta. Confirma estos precios antes de presupuestar.','More than 30 days have passed since the lookup. Verify prices before estimating.')
+});
 const tr=k=>(dict[k]||[k,k])[lang==='es'?0:1];
 const state={
 wall:{length:9,height:2.6,openings:0,columns:0,beams:0,pieceLength:39,pieceHeight:19,thickness:12,joint:1,waste:5,mortarWaste:10,contact:100,piecePrice:0,mortarPrice:0,preset:'block'},
@@ -46,21 +65,21 @@ function select(label,opts,value,cb){const wrap=node('label',label),el=node('sel
 function button(key,cb,cls){const b=node('button',tr(key),cls);b.type='button';b.onclick=cb;return b}
 function render(){
 document.documentElement.lang=lang;$('title').textContent=tr('title');$('intro').textContent=tr('intro');$('footer').textContent=tr('footer');$('repo').textContent=tr('repo');$('tabs').replaceChildren();
-for(const key of ['wall','concrete','surface','apu']){let b=button(key,()=>{mode=key;render()});b.setAttribute('aria-pressed',String(key===mode));$('tabs').append(b)}
-const ed=$('editor');ed.replaceChildren(node('h2',tr(mode)));const grid=node('div',undefined,'fields');ed.append(grid);
+for(const key of ['wall','concrete','surface','apu','catalog']){let b=button(key,()=>{mode=key;render()});b.setAttribute('aria-pressed',String(key===mode));$('tabs').append(b)}
+const ed=$('editor');ed.replaceChildren(node('h2',tr(mode)));if(mode==='catalog'){renderCatalog(ed);return}const grid=node('div',undefined,'fields');ed.append(grid);
 grid.append(select(tr('currency'),['MXN','USD','EUR','CAD','COP','ARS','CLP','PEN','GBP'].map(x=>[x,x]),currency,v=>{currency=v;calculate()}));
 if(mode==='apu'){renderApu(grid,ed)}
 else {
-if(mode==='wall'){const preset=select(tr('preset'),[['block',tr('presetBlock')],['brick',tr('presetBrick')],['custom',tr('custom')]],state.wall.preset,v=>{state.wall.preset=v;if(v==='block')Object.assign(state.wall,{pieceLength:39,pieceHeight:19,thickness:12});if(v==='brick')Object.assign(state.wall,{pieceLength:24,pieceHeight:12,thickness:12});render()});preset.className='full';grid.append(preset,node('p',tr('presetNote'),'note full'))}
-for(const [key,label] of fields[mode]){const wrap=input(tr(label||key),state[mode][key],v=>{state[mode][key]=v;if(mode==='wall'&&['pieceLength','pieceHeight','thickness'].includes(key)){state.wall.preset='custom';const sel=grid.querySelectorAll('select')[1];if(sel)sel.value='custom'}});grid.append(wrap)}
-ed.append(node('p',tr(mode+'Note'),'note'));
+if(mode==='wall'){const preset=select(tr('preset'),[['block',tr('presetBlock')],['brick',tr('presetBrick')],['custom',tr('custom')]],state.wall.preset,v=>{state.wall.preset=v;if(v!=='custom'&&state.wall.catalogPrice){state.wall.piecePrice=0;state.wall.catalogPrice=false;}if(v==='block')Object.assign(state.wall,{pieceLength:39,pieceHeight:19,thickness:12});if(v==='brick')Object.assign(state.wall,{pieceLength:24,pieceHeight:6,thickness:12});render()});preset.className='full';grid.append(preset,node('p',tr('presetNote'),'note full'))}
+for(const [key,label] of fields[mode]){const wrap=input(tr(label||key),state[mode][key],v=>{state[mode][key]=v;if(mode==='wall'&&key==='piecePrice')state.wall.catalogPrice=false;if(mode==='wall'&&['pieceLength','pieceHeight','thickness'].includes(key)){state.wall.preset='custom';const sel=grid.querySelectorAll('select')[1];if(sel)sel.value='custom'}});grid.append(wrap)}
+ed.append(node('p',tr(mode+'Note'),'note'));if(mode==='wall'&&state.wall.catalogPrice)ed.append(node('p',tr('priceLoaded'),'note'));
 }
 ed.append(node('p',tr('noPrices'),'note'));calculate()}
 function renderApu(grid,ed){
 const a=state.apu;
 grid.append(input(tr('name'),a.name,v=>a.name=v,'text'),input(tr('unit'),a.unit,v=>a.unit=v,'text'),input(tr('projectQty'),a.projectQty,v=>a.projectQty=v));
 ed.append(node('h3',tr('resources')));
-a.items.forEach((item,i)=>{const box=node('div',undefined,'item');box.append(input(tr('resource'),item.name,v=>item.name=v,'text'),select(tr('category'),['material','labor','equipment','other'].map(x=>[x,tr(x)]),item.category,v=>{item.category=v;calculate()}),input(tr('uom'),item.unit,v=>item.unit=v,'text'),input(tr('qty'),item.qty,v=>item.qty=v),input(tr('price'),item.price,v=>item.price=v),button('remove',()=>{a.items.splice(i,1);render()},'remove'));ed.append(box)});
+a.items.forEach((item,i)=>{const box=node('div',undefined,'item');box.append(input(tr('resource'),item.name,v=>item.name=v,'text'),select(tr('category'),['material','labor','equipment','other'].map(x=>[x,tr(x)]),item.category,v=>{item.category=v;calculate()}),input(tr('uom'),item.unit,v=>item.unit=v,'text'),input(tr('qty'),item.qty,v=>item.qty=v),input(tr('price'),item.price,v=>{item.price=v;item.catalogPrice=false}),button('remove',()=>{a.items.splice(i,1);render()},'remove'));if(item.catalogPrice)box.append(node('p',tr('catalogBasis'),'note wide'));ed.append(box)});
 ed.append(button('add',()=>{a.items.push({name:'',category:'material',unit:'',qty:1,price:0});render()}));
 const rates=node('div',undefined,'fields');rates.style.marginTop='16px';for(const key of ['indirect','profit','tax'])rates.append(input(tr(key),a[key],v=>a[key]=v));ed.append(rates,node('p',tr('apuNote'),'note'))
 }
@@ -72,16 +91,28 @@ const line=(key,val)=>{const div=node('div',undefined,'line');div.append(node('s
 const hero=(label,val)=>out.append(node('div',tr(label),'tag'),node('div',val,'estimate'));
 if(mode==='wall'){hero('wall',n(result.pieces,0)+' '+tr('pieces'));line('gross',n(result.gross)+' m²');line('net',n(result.net)+' m²');line('basePieces',n(result.basePieces));line('mortar',n(result.mortar,5)+' m³');line('cost',cash(result.cost))}
 else if(mode==='concrete'||mode==='surface'){const u=mode==='concrete'?' m³':' m²';hero(mode,n(result.qty)+u);line(mode==='concrete'?'netVolume':'net',n(result.net)+u);line('cost',cash(result.cost))}
-else{hero('unitPrice',cash(result.unit)+' / '+(v.unit||'—'));for(const item of result.lines)line(item.name||tr('blank'),cash(item.amount));for(const key of ['material','labor','equipment','other'])line(key,cash(result.lines.filter(x=>x.category===key).reduce((s,x)=>s+x.amount,0)));for(const key of ['direct','indirect','profit','subtotal','tax'])line(key,cash(result[key]));line('projectTotal',cash(result.total))}
+else{hero('unitPrice',cash(result.unit)+' / '+(v.unit||'—'));for(const item of result.lines)line(item.name||tr('blank'),cash(item.amount));for(const key of ['material','labor','equipment','other'])line(key,cash(result.lines.filter(x=>x.category===key).reduce((s,x)=>s+x.amount,0)));for(const key of ['direct','indirect','profit','subtotal','tax'])line(key,cash(result[key]));line('projectTotal',cash(result.total));if(v.items.some(x=>x.catalogPrice))out.append(node('p',tr('taxWarning'),'note'))}
 const actions=node('div',undefined,'actions');if(mode!=='apu')actions.append(button('send',()=>transfer(result),'primary'));actions.append(button('print',()=>window.print(),'secondary'));out.append(actions);
 }catch(e){const mapped={net:'netError',contact:'contactError',count:'countError'};out.append(node('p',tr(mapped[e.message]|| (dict[e.message]?e.message:'invalid')),'error'))}
+}
+function renderCatalog(ed){
+const out=$('output');out.replaceChildren(node('h2',tr('catalogCount')),node('div',String(MaterialCatalog.entries.length),'estimate'),node('p',tr('catalogNotice'),'note'),node('p',tr('catalogCurrency'),'note'));if(Date.now()-Date.parse(MaterialCatalog.consulted+'T00:00:00Z')>30*86400000)out.append(node('p',tr('catalogStale'),'error'));
+const search=input(tr('catalogFilter'),'',()=>{},'search');ed.append(search);const list=node('div');ed.append(list);
+const formatPrice=v=>new Intl.NumberFormat(lang==='es'?'es-MX':'en-US',{style:'currency',currency:'MXN'}).format(v);
+function show(q=''){list.replaceChildren();const entries=MaterialCatalog.entries.filter(item=>(item.es+' '+item.en).toLowerCase().includes(q.toLowerCase()));
+for(const item of entries){const box=node('article',undefined,'item');const heading=node('div',undefined,'wide');heading.append(node('strong',item[lang]),node('p',formatPrice(item.price)+' / '+item[lang==='es'?'unitEs':'unitEn'],'total'),node('p',item.source+' · '+tr('catalogBasis'),'muted'));let link=node('a',tr('catalogRef'));link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';heading.append(link);box.append(heading);
+if(item.wall)box.append(button('useWall',()=>{if(currency!=='MXN'){window.alert(tr('catalogCurrency'));return;}if(!window.confirm(tr('confirmWall')))return;Object.assign(state.wall,{pieceLength:item.wall.length,pieceHeight:item.wall.height,thickness:item.wall.thickness,piecePrice:item.price,preset:'custom',catalogPrice:true});mode='wall';render()},'primary'));
+box.append(button('addApu',()=>{if(currency!=='MXN'){window.alert(tr('catalogCurrency'));return;}state.apu.items.push({name:item[lang],category:'material',unit:item[lang==='es'?'unitEs':'unitEn'],qty:1,price:item.price,catalogPrice:true});mode='apu';render()}));list.append(box)}
+if(!entries.length)list.append(node('p',tr('catalogEmpty'),'muted'));
+}
+search.querySelector('input').oninput=e=>show(e.target.value);show();
 }
 function transfer(r){
 if(!window.confirm(tr('confirmTransfer')))return;
 const s=state[mode],a=state.apu;
 const res=(name,unit,qty,price)=>({name:tr(name),category:'material',unit,qty,price});
 a.name=tr(mode);a.unit=mode==='concrete'?'m³':'m²';a.projectQty=r.net;
-a.items=mode==='wall'?[res('blocks',tr('pieces'),r.pieces/r.net,s.piecePrice),res('mortarItem','m³',r.mortar/r.net,s.mortarPrice)]:[res(mode==='concrete'?'concreteItem':'surfaceItem',a.unit,r.qty/r.net,s.price)];
+a.items=mode==='wall'?[{...res('blocks',tr('pieces'),r.pieces/r.net,s.piecePrice),catalogPrice:!!s.catalogPrice},res('mortarItem','m³',r.mortar/r.net,s.mortarPrice)]:[res(mode==='concrete'?'concreteItem':'surfaceItem',a.unit,r.qty/r.net,s.price)];
 mode='apu';render()
 }
 $('language').onchange=e=>{lang=e.target.value;render()};render();
