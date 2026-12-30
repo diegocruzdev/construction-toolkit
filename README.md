@@ -2,7 +2,7 @@
 
 Free, open-source quantity takeoff and unit price analysis tools for architects, contractors and architecture students. Herramientas gratuitas de cuantificación de obra y análisis de precios unitarios (APU).
 
-## v0.3
+## v0.4
 
 - Español / English. Responsive web interface.
 - Masonry: gross/net wall area, disjoint deductions for openings, columns and beams, real unit dimensions and joint width, rounded purchase quantities, geometric wet mortar estimate.
@@ -11,6 +11,15 @@ Free, open-source quantity takeoff and unit price analysis tools for architects,
 - Unit pricing: editable material, labor, equipment and other resources, per-work-unit quantities and costs, overhead, profit, optional tax, project total, transfer quantities from calculators.
 - Currency selector (labels only; no exchange rate conversion). Prices are supplied by the user.
 - Print/save as PDF using the browser print dialog.
+
+## Projects and budgets / Proyectos y presupuestos
+
+- Create and switch between projects with a fixed currency per project.
+- Add editable work items, chapters, units, quantities and total unit prices, with chapter subtotals and a project total.
+- Import an APU into a project as a cost snapshot retaining resource details and rates. Editing the unit price converts the work item to a manual price. No extra tax is added to imported APU unit prices.
+- Projects are saved in browser local storage when valid, without a remote account. Export a JSON backup and restore it when moving devices or clearing browser data. Restoring replaces the current project collection after confirmation.
+- Export a UTF-8 semicolon-delimited CSV for Excel (not a native XLSX file), or print/save the budget summary as PDF through the browser.
+- No currency conversion, multi-user synchronization, or server storage.
 
 ## CDMX reference catalog / Catálogo tentativo
 
@@ -22,7 +31,7 @@ For now, updates are curated and require a new data revision; no live API or web
 
 ## Run / Uso
 
-Download this repository and open `index.html` in a browser. No server, dependencies or account needed; keep `calc.js` and `catalog.js` next to `index.html`. Los datos son temporales y no se guardan al recargar la página.
+Download this repository and open `index.html` in a browser. No server, dependencies or account needed; keep `calc.js`, `catalog.js` and `budget.js` next to `index.html`. Los presupuestos válidos se guardan en el navegador, pero otras calculadoras mantienen datos temporales.
 
 ## Calculation methods / Métodos
 
@@ -48,6 +57,6 @@ Report mismatches or improvements via Issues, ideally with dimensions, units, ex
 
 ## Scope / Alcance
 
-Preliminary estimates only. Not structural, mix, reinforcement or tax design. Validate the project-specific requirements, prices, dimensions, deductions and productivity before procurement or budgeting. Catalog values are tentative source-specific reference prices only. No data is stored permanently. Browser print-to-PDF availability depends on the device.
+Preliminary estimates only. Not structural, mix, reinforcement or tax design. Validate the project-specific requirements, prices, dimensions, deductions and productivity before procurement or budgeting. Catalog values are tentative source-specific reference prices only. Projects are stored locally when browser storage is available; download backups. Browser print-to-PDF availability depends on the device.
 
 [MIT License](LICENSE).
