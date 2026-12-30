@@ -2,7 +2,7 @@
 
 Free, open-source quantity takeoff and unit price analysis tools for architects, contractors and architecture students. Herramientas gratuitas de cuantificación de obra y análisis de precios unitarios (APU).
 
-## v0.2
+## v0.3
 
 - Español / English. Responsive web interface.
 - Masonry: gross/net wall area, disjoint deductions for openings, columns and beams, real unit dimensions and joint width, rounded purchase quantities, geometric wet mortar estimate.
@@ -12,9 +12,17 @@ Free, open-source quantity takeoff and unit price analysis tools for architects,
 - Currency selector (labels only; no exchange rate conversion). Prices are supplied by the user.
 - Print/save as PDF using the browser print dialog.
 
+## CDMX reference catalog / Catálogo tentativo
+
+The catalog in `catalog.js` contains public list prices in MXN, accessed on 2026-12-30 from a supplier that advertises sales to Mexico City and The Home Depot México's online catalog. Each entry links to its product or source listing. Local references are tagged separately from national online prices that require confirmation in CDMX. The lookup date is not the vendor's date of last update. These are indicative, source-specific prices, not market averages or guaranteed quotes. Check availability, final price, freight, volume discounts and whether dimensions are nominal or actual.
+
+Prices can be transferred to the masonry calculator or added as material resources to unit pricing (APU). Bag prices are not converted to wet-mortar volume. Catalog geometry is illustrative. When using catalog prices already including VAT or with unconfirmed tax status, check the cost and tax basis before applying an additional tax rate.
+
+For now, updates are curated and require a new data revision; no live API or web scraper is implemented. Steel prices preserve the listed tonne unit; approximate piece equivalents divide by the supplier's approximate number of rods per tonne and are not retail-piece quotations. Review the references periodically, update the exact source links and consultation date, and run the tests. If an authorized supplier feed becomes available, it can replace this snapshot after validation.
+
 ## Run / Uso
 
-Download this repository and open `index.html` in a browser. No server, dependencies or account needed; keep `calc.js` next to `index.html`. Los datos son temporales y no se guardan al recargar la página.
+Download this repository and open `index.html` in a browser. No server, dependencies or account needed; keep `calc.js` and `catalog.js` next to `index.html`. Los datos son temporales y no se guardan al recargar la página.
 
 ## Calculation methods / Métodos
 
@@ -31,7 +39,7 @@ Download this repository and open `index.html` in a browser. No server, dependen
 Run with Node.js 18+:
 
 ```sh
-node --test tests/calculations.test.cjs
+node --test tests/*.test.cjs
 ```
 
 ## Contribute / Contribuir
@@ -40,6 +48,6 @@ Report mismatches or improvements via Issues, ideally with dimensions, units, ex
 
 ## Scope / Alcance
 
-Preliminary estimates only. Not structural, mix, reinforcement or tax design. Validate the project-specific requirements, prices, dimensions, deductions and productivity before procurement or budgeting. No market prices are bundled. No data is stored permanently. Browser print-to-PDF availability depends on the device.
+Preliminary estimates only. Not structural, mix, reinforcement or tax design. Validate the project-specific requirements, prices, dimensions, deductions and productivity before procurement or budgeting. Catalog values are tentative source-specific reference prices only. No data is stored permanently. Browser print-to-PDF availability depends on the device.
 
 [MIT License](LICENSE).
