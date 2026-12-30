@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Construction Toolkit — Calculadoras de obra</title>
+<style>
+:root{--ink:#172423;--muted:#586966;--accent:#bd5c35;--paper:#f4f3ed;--line:#d6ddd6}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--paper);color:var(--ink)}header{background:#183d37;color:#fff;padding:28px max(20px,calc((100% - 850px)/2));}header a{color:#fff}h1{font-size:clamp(27px,5vw,42px);line-height:1.13;margin:12px 0}p{margin:8px 0}main{max-width:890px;margin:auto;padding:24px 20px 50px}nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:white;border-radius:8px;padding:10px 14px;color:var(--ink)}button[aria-selected=true]{background:#183d37;color:white;border-color:#183d37}.layout{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:24px}h2{margin:0 0 16px;font-size:23px}label{display:block;font-size:14px;font-weight:650;margin-top:14px}input{display:block;width:100%;margin-top:5px;padding:12px;border:1px solid #abbab4;border-radius:7px;font:inherit;color:var(--ink)}.calculate{background:var(--accent);border:0;color:#fff;font-weight:700;width:100%;margin-top:20px}.result{background:#e6ece4}.big{font-size:clamp(34px,7vw,52px);line-height:1.15;font-weight:750;letter-spacing:-1px;margin:16px 0;overflow-wrap:anywhere}.muted{color:var(--muted);font-size:14px}.error{color:#9e301e;font-size:14px}hr{border:0;border-top:1px solid var(--line);margin:20px 0}footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin-top:24px;padding-top:16px}a{color:#165d50}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #e69c55;outline-offset:2px}@media(max-width:650px){.layout{grid-template-columns:1fr}.panel{padding:20px}}
+</style>
+</head>
+<body>
+<header><div>CONSTRUCTION TOOLKIT</div><h1>Calculadoras de obra</h1><p>Cuantifica materiales y estima costos con medidas métricas.</p></header>
+<main>
+<nav aria-label="Calculadoras" id="tabs"></nav>
+<div class="layout"><section class="panel"><h2 id="heading"></h2><form id="form"><div id="fields"></div><button class="calculate" type="submit">Calcular</button><p class="error" id="error" role="alert"></p></form></section>
+<section class="panel result" aria-live="polite"><h2>Resultado estimado</h2><div id="result"></div><hr><p class="muted" id="formula"></p></section></div>
+<footer>Versión 0.1 · Estimación preliminar de cantidades. No sustituye planos ejecutivos, especificaciones ni revisión profesional. Las cantidades reales dependen del sistema constructivo, cortes y condiciones de obra. <a href="https://github.com/diegocruzdev/construction-toolkit">Código fuente y colaboración</a>.</footer>
+</main>
+<script>
+const fmt=(n,d=2)=>n.toLocaleString('es-MX',{maximumFractionDigits:d});
+const money=n=>n.toLocaleString('es-MX',{style:'currency',currency:'MXN'});
+const field=(key,label,value,min=0)=>({key,label,value,min});
+const waste=field('waste','Desperdicio (%)',5), price=label=>field('price',label,0);
+const modes={
+ muro:{tab:'Mampostería',title:'Bloques o ladrillos',fields:[field('length','Longitud del muro (m)',9,.01),field('height','Altura del muro (m)',2.6,.01),field('openings','Área de vanos (m²)',0),field('width','Longitud de pieza (cm)',39,.1),field('blockHeight','Altura de pieza (cm)',19,.1),field('joint','Junta de mortero (cm)',1),waste,price('Precio por pieza (MXN)')],formula:'Área neta ÷ área modular de la pieza × factor de desperdicio; redondeado hacia arriba. No incluye mortero ni refuerzo.',calc:v=>{let area=v.length*v.height-v.openings;if(area<=0)throw Error('El área de vanos debe ser menor que el área del muro.');let modular=(v.width+v.joint)*(v.blockHeight+v.joint)/10000;let qty=Math.ceil(area/modular*(1+v.waste/100)-1e-9);return{main:fmt(qty,0)+' piezas',detail:'Área neta: '+fmt(area)+' m²',cost:qty*v.price}}},
+ concreto:{tab:'Concreto',title:'Volumen de concreto',fields:[field('length','Longitud (m)',5,.01),field('width','Ancho (m)',3,.01),field('depth','Espesor (cm)',10,.1),waste,price('Precio por m³ (MXN)')],formula:'Longitud × ancho × espesor en metros × factor de desperdicio. Aplica a geometrías rectangulares.',calc:v=>{let base=v.length*v.width*v.depth/100,qty=base*(1+v.waste/100);return{main:fmt(qty,3)+' m³',detail:'Volumen sin desperdicio: '+fmt(base,3)+' m³',cost:qty*v.price}}},
+ superficie:{tab:'Superficies',title:'Pisos y recubrimientos',fields:[field('length','Longitud (m)',4,.01),field('width','Ancho o altura (m)',3,.01),field('openings','Área excluida (m²)',0),waste,price('Precio por m² (MXN)')],formula:'(Longitud × ancho − área excluida) × factor de desperdicio.',calc:v=>{let base=v.length*v.width-v.openings;if(base<=0)throw Error('El área excluida debe ser menor que el área total.');let qty=base*(1+v.waste/100);return{main:fmt(qty)+' m²',detail:'Superficie neta: '+fmt(base)+' m²',cost:qty*v.price}}}
+};
+const $=id=>document.getElementById(id);let current='muro';
+function show(key){current=key;const m=modes[key];$('heading').textContent=m.title;$('fields').replaceChildren();for(const f of m.fields){const label=document.createElement('label');label.textContent=f.label;const input=document.createElement('input');Object.assign(input,{name:f.key,type:'number',step:'any',min:f.min,value:f.value,required:true,inputMode:'decimal'});label.append(input);$('fields').append(label)}for(const b of $('tabs').children)b.setAttribute('aria-selected',String(b.dataset.key===key));$('formula').textContent=m.formula;calculate()}
+function calculate(){const form=$('form');$('error').textContent='';$('result').replaceChildren();if(!form.checkValidity()){ $('error').textContent='Revisa las cantidades ingresadas.';return;}try{let v=Object.fromEntries([...new FormData(form)].map(([k,x])=>[k,Number(x)]));if(Object.values(v).some(n=>!Number.isFinite(n)))throw Error('Ingresa cantidades válidas.');let r=modes[current].calc(v);if(!Number.isFinite(r.cost)||/∞|NaN/.test(r.main))throw Error('El resultado supera el rango permitido.');for(const [cls,str] of [['big',r.main],['muted',r.detail],['','Costo estimado: '+(v.price>0?money(r.cost):'Ingresa un precio unitario')]]){const el=document.createElement('p');el.className=cls;el.textContent=str;$('result').append(el)}}catch(e){$('error').textContent=e.message}}
+for(const [key,m] of Object.entries(modes)){const b=document.createElement('button');b.type='button';b.dataset.key=key;b.textContent=m.tab;b.onclick=()=>show(key);$('tabs').append(b)}
+$('form').addEventListener('submit',e=>{e.preventDefault();calculate()});$('form').addEventListener('input',calculate);show(current);
+</script>
+</body></html>
