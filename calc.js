@@ -12,6 +12,15 @@
   function checked(values) {
     requireAll(values, nonnegative, 'range');
   }
+  function openingsArea(rows) {
+    if (!Array.isArray(rows)) throw new Error('openingsInput');
+    let total=0;
+    for (const row of rows) {
+      if (!row || !positive(row.width) || !positive(row.height) || !Number.isInteger(row.count) || row.count<1) throw new Error('openingsInput');
+      total+=row.width*row.height*row.count;
+    }
+    checked([total]);return total;
+  }
   function masonry(v) {
     requireAll([v.length, v.height, v.pieceLength, v.pieceHeight, v.thickness], positive, 'dimensions');
     checked([v.openings, v.columns, v.beams, v.joint, v.waste, v.mortarWaste, v.contact, v.piecePrice, v.mortarPrice]);
@@ -54,5 +63,5 @@
     checked([direct,indirect,profit,subtotal,tax,unit,total]);
     return {lines,direct,indirect,profit,subtotal,tax,unit,total};
   }
-  return {masonry,concrete,surface,apu};
+  return {openingsArea,masonry,concrete,surface,apu};
 });

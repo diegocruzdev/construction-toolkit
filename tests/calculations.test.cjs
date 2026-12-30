@@ -13,3 +13,7 @@ test('concrete count must be integral',()=>assert.throws(()=>concrete({length:1,
 test('surface quantity and area deduction',()=>{let r=surface({length:4,width:3,openings:2,waste:10,price:100});near(r.qty,11);near(r.cost,1100);});
 test('APU sequential percentages and project quantity',()=>{let r=apu([{qty:2,price:50},{qty:1,price:40}],{indirect:10,profit:10,tax:0},3);near(r.direct,140);near(r.indirect,14);near(r.profit,15.4);near(r.unit,169.4);near(r.total,508.2);});
 test('APU rejects negative and nonfinite inputs',()=>{assert.throws(()=>apu([{qty:-1,price:2}],{indirect:0,profit:0,tax:0},1));assert.throws(()=>apu([{qty:Infinity,price:2}],{indirect:0,profit:0,tax:0},1));});
+test('guided door and window deductions from dimensions',()=>{
+ const {openingsArea}=require('../calc.js');near(openingsArea([{width:.9,height:2.1,count:1},{width:1.2,height:1,count:2}]),4.29);
+ near(openingsArea([]),0);assert.throws(()=>openingsArea([{width:0,height:1,count:1}]));assert.throws(()=>openingsArea([{width:1,height:1,count:1.5}]));
+});
