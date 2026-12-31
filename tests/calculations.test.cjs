@@ -26,3 +26,20 @@ test('accumulate independent walls, grouping sizes and currencies without mergin
  const split=summarizeWalls([{currency:'MXN',wall:a},{currency:'USD',wall:{...b,thickness:15,piecePrice:0}}]);
  assert.equal(split.groups.length,2);assert.equal(split.costs.length,2);assert.equal(split.costs[1].partial,true);
 });
+
+const {drywall}=require('../calc.js');
+const partition={length:4,height:2.5,faces:2,panelWidth:1.22,panelHeight:2.44,studSpacing:61,studLength:3.05,trackLength:3.05,openings:0,waste:5,extraStuds:0,extraTrack:0};
+test('drywall purchase quantities and consumables for a 4 × 2.5 m partition',()=>{
+ const r=drywall(partition);
+ assert.equal(r.area,20);assert.equal(r.panels,8);assert.equal(r.studs,9);assert.equal(r.tracks,3);
+ assert.equal(r.panelScrews,252);assert.equal(r.frameScrews,105);near(r.tape,22.05);near(r.compound,18.9);
+});
+test('drywall one face keeps full frame; deductions only affect board coverage',()=>{
+ const r=drywall(partition),one=drywall({...partition,faces:1}),door=drywall({...partition,openings:2,extraStuds:2,extraTrack:1});
+ assert.equal(one.panels,4);assert.equal(one.studs,r.studs);assert.equal(one.tracks,r.tracks);
+ assert.equal(door.area,16);assert.equal(door.panels,6);assert.ok(door.studs>r.studs);assert.equal(door.trackMeters,9);
+ assert.ok(drywall({...partition,studSpacing:40.6}).studs>r.studs);
+});
+test('drywall rejects invalid openings, layers, spacing and short studs',()=>{
+ for(const x of [{openings:10},{faces:3},{studSpacing:0},{studSpacing:62},{studLength:2.44},{extraStuds:1.5},{panelHeight:0},{waste:-1}])assert.throws(()=>drywall({...partition,...x}));
+});
