@@ -3,7 +3,48 @@
 const base='https://preciosdematerialesdeconstruccion.com.mx/';
 const entry=(id,es,en,unitEs,unitEn,price,path,masonry=false)=>({id,es,en,unitEs,unitEn,price,currency:'MXN',vatIncluded:true,scope:'cdmx',source:'Precios de Materiales de Construcción',url:base+path,masonry});
 const hd=(id,es,en,unitEs,unitEn,price,path,scope='online',piecesPerTon=null)=>({id,es,en,unitEs,unitEn,price,currency:'MXN',vatIncluded:null,scope,source:'The Home Depot México',url:'https://www.homedepot.com.mx/'+path,piecesPerTon});
-return {region:'Ciudad de México',consulted:'2026-12-30',entries:[
+
+const retail='https://www.homedepot.com.mx/p/';
+const proBlock='https://pro.homedepot.com.mx/pro/materiales-de-construccion/basicos-de-construccion/block/';
+const proClay='https://pro.homedepot.com.mx/pro/materiales-de-construccion/basicos-de-construccion/ladrillo-y-productos-de-barro/';
+// [thickness, height, length] in catalog titles; actual calculation dimensions are explicitly identified below.
+const pieces=[];
+const piece=(id,es,en,category,t,h,l,url,basis='listed',priceRef=null,joint=1)=>pieces.push({id,es,en,category,commercial:[t,h,l],thickness:t,pieceHeight:basis==='module'?h-1:h,pieceLength:basis==='module'?l-1:l,joint,basis,url,priceRef});
+piece('hd702791','Block hueco 2 hoyos','Hollow block, 2 holes','concrete',12,20,40,retail+'block-12-x-20-x-40-5-pulgadas-2-hoyos-702791','module','hd702791');
+piece('hd790547','Block hueco 2 hoyos','Hollow block, 2 holes','concrete',15,20,40,retail+'block-15-x-20-x-40-6-pulgadas-2-hoyos-790547','module','hd790547');
+piece('hd798602','Block hueco 2 hoyos','Hollow block, 2 holes','concrete',20,20,40,retail+'block-20-x-20-x-40-8-pulgadas-2-hoyos-798602','module','hd798602');
+piece('hd783712','Block hueco 3 hoyos','Hollow block, 3 holes','concrete',10,20,40,proBlock+'block-10x20x40-cm-783712','module');
+piece('hd787497','Block hueco 3 hoyos','Hollow block, 3 holes','concrete',15,20,40,proBlock+'block-15x20x40-cm-787497','module');
+piece('hd226869','Tabicón macizo Cemex','Solid concrete brick Cemex','concrete',12,7,24.5,'https://www.homedepot.com.mx/es-es/p/tabicon-pesado-226869-226869','listed','hd226869');
+piece('hd126216','Block térmico Garca 3 hoyos','Garca thermal block, 3 holes','thermal',10,20,40,proBlock+'block-termico-4-3-hoyos-126216','module');
+piece('hd126217','Block térmico Garca 2 hoyos','Garca thermal block, 2 holes','thermal',15,20,40,proBlock+'block-termico-6-2-hoyos-126217','module');
+piece('hd126220','Block térmico Garca 3 hoyos','Garca thermal block, 3 holes','thermal',15,20,40,proBlock+'block-termico-6-3-hoyos-126220','module');
+piece('hd126221','Block térmico Garca 2 hoyos','Garca thermal block, 2 holes','thermal',20,20,40,proBlock+'block-termico-8-2-hoyos-126221','module');
+piece('hd301004','Hebel AAC4 concreto celular','Hebel AAC4 aerated concrete','aac',15,20,61,proBlock+'block-hebel-ac4-61x20x15cm-301004','listed',null,.2);
+piece('hd301012','Hebel AAC4 concreto celular','Hebel AAC4 aerated concrete','aac',20,20,61,proBlock+'block-hebel-ac4-61-x-20-x-20-cm-301012','listed',null,.2);
+piece('hd42348','Tabique Multex 6 Novaceramic','Novaceramic Multex 6 brick','clay',12,6,24,retail+'novaceramic-tabique-multex-6-6x12x24-42348','listed','hd42348');
+piece('hd135111','Tabique Tabimax 12 Novaceramic','Novaceramic Tabimax 12 brick','clay',12,12,24,retail+'novaceramic-tabique-tabimax-12-12-x-12-x-24-cm-tabimax-12-135111','listed','hd135111');
+piece('hd108203','Block Tabimax 15 Novaceramic','Novaceramic Tabimax 15 block','clay',15,12,24,retail+'novaceramic-block-tabimax-15-15-x-12-x-24-cm-tabimax-15-108203','listed','hd108203');
+piece('hd135112','Tabicimbra 12 Novaceramic','Novaceramic Tabicimbra 12','clay',12,12,24,retail+'novaceramic-tabique-tabicimbra-12-12-x-12-x-24-cm-tabicimbra-12-135112','listed','hd135112');
+piece('hd108204','Tabicimbra 15 Novaceramic','Novaceramic Tabicimbra 15','clay',15,12,24,retail+'novaceramic-tabique-tabicimbra-15-12-x-15-x-24-cm-tabicimbra-15-108204','listed','hd108204');
+piece('hd433639','Novablock multiperforado 10','Novablock multi-perforated 10','clay',10,20,33,retail+'novaceramic-novablock-multiperforado-20-x-10-x-33-cm-10-nbm2010-433639','listed','hd433639');
+piece('hd139118','Novablock multiperforado 12','Novablock multi-perforated 12','clay',12,20,33,retail+'novaceramic-novablock-multiperforado-12-20-x-12-x-33-cm-nbm2012-139118','listed','hd139118');
+piece('hd433655','Ladrillo hueco Novaceramic 10','Novaceramic hollow brick 10','clay',10,20,33,retail+'novaceramic-ladrillo-10-20-x-10-cm-hueco-nbh2010-433655','listed','hd433655');
+piece('hd139119','Novablock hueco 12','Novablock hollow 12','clay',12,20,33,retail+'novaceramic-novablock-hueco-12-20-x-12-x-33-hueco-nbh2012-139119','listed','hd139119');
+piece('hd230912','Multex (tarima de 224 piezas)','Multex (224-unit pallet)','clay',12,12,24,retail+'tarima-224pz-multex-12x12x24-230912','listed',null);
+piece('hd230913','Vintex (tarima de 224 piezas)','Vintex (224-unit pallet)','clay',12,12,24,retail+'tarima-224pz-vintex-12x12x24-230913','listed',null);
+piece('hd686592','Barrotec Santa Clara','Santa Clara Barrotec','clay',10,20,30,proClay+'barroblock-rojo-10x30x20-cm-686592');
+piece('hd195996','Barrotec Santa Clara','Santa Clara Barrotec','clay',10,30,30,proClay+'barroblock-10x30x30-cm-195996');
+piece('hd204111','Barrotec Santa Clara','Santa Clara Barrotec','clay',15,20,30,proClay+'barroblock-15x30x20-cm-204111');
+piece('hd686671','Barrotec Santa Clara','Santa Clara Barrotec','clay',20,20,30,proClay+'barroblock-rojo-20x30x20-cm-686671');
+piece('hd120166','Ecomuro Ladrillera Mecanizada','Ladrillera Mecanizada Ecomuro','clay',15,20,40,proClay+'block-ecomuro-rojo-194-x-139-x-39-cm-120166','listed');
+// Actual dimensions separately reported in Pro product specifications (cm).
+for(const [id,t,h,l] of [['hd686592',10.1,20.1,30.1],['hd195996',10.1,30.1,30.1],['hd204111',14.9,20.1,30.1],['hd686671',19.8,20.1,30.1],['hd120166',13.9,19.4,39]]){Object.assign(pieces.find(p=>p.id===id),{thickness:t,pieceHeight:h,pieceLength:l})}
+piece('localbrick','Tabique rojo recocido tradicional','Traditional fired red clay brick','clay',12,6,24,base+'blocks/2671-tabique-de-barro-rojo-6x12x24-pza.html','listed','brick');
+return {region:'Ciudad de México',consulted:'2026-12-30',pieces,entries:[
+{...hd('hd702791','Block hueco 12 × 20 × 40 cm (2 hoyos)','Hollow concrete block 12 × 20 × 40 cm (2 holes)','pza','unit',15,'p/block-12-x-20-x-40-5-pulgadas-2-hoyos-702791','coapa'),masonry:true},
+{...hd('hd790547','Block hueco 15 × 20 × 40 cm (2 hoyos)','Hollow concrete block 15 × 20 × 40 cm (2 holes)','pza','unit',21.4,'p/block-15-x-20-x-40-6-pulgadas-2-hoyos-790547','coapa'),masonry:true},
+{...hd('hd798602','Block hueco 20 × 20 × 40 cm (2 hoyos)','Hollow concrete block 20 × 20 × 40 cm (2 holes)','pza','unit',23.9,'p/block-20-x-20-x-40-8-pulgadas-2-hoyos-798602','coapa'),masonry:true},
 entry('block12','Block hueco 12 × 20 × 40 cm','Hollow concrete block 12 × 20 × 40 cm','pza','unit',17.42,'blocks/2140-block-hueco-de-concreto-12-x-20-x-40-pza.html',true),
 entry('block15','Block hueco 15 × 20 × 40 cm','Hollow concrete block 15 × 20 × 40 cm','pza','unit',18.42,'blocks/2141-block-hueco-de-concreto-15-x-20-x-40-pza.html',true),
 entry('block20','Block hueco 20 × 20 × 40 cm','Hollow concrete block 20 × 20 × 40 cm','pza','unit',26.05,'blocks/2142-block-hueco-de-concreto-20-x-20-x-40-pza.html',true),
@@ -28,5 +69,17 @@ hd('paint19','Pintura Berelinte vinil acrílica blanca mate 19 L','Berelinte whi
 hd('paint19premium','Pintura Berelex One Hand blanca mate 19 L','Berelex One Hand white matte paint 19 L','cubeta 19 L','19 L pail',3985,'p/berelex-one-hand-pintura-berel-berelex-one-hand-vinil-acrilica-interior-exterior-19l-color-blanco-mate-berelex-one-hand-117095?storeId=10351'),
 hd('waterproof5','Impermeabilizante acrílico IMPAC 5000 blanco 5 años 19 L','IMPAC 5000 white acrylic waterproofing 5 years 19 L','cubeta 19 L','19 L pail',1515,'p/impac-impermeabilizante-acrilico-fibratado-impac-5000-5-anos-blanco-19-l-169004'),
 hd('waterproof7','Impermeabilizante acrílico IMPAC Ultra terracota 7 años 19 L','IMPAC Ultra terracotta acrylic waterproofing 7 years 19 L','cubeta 19 L','19 L pail',1999,'p/impac-impermeabilizante-acrilico-fotosensible-impac-ultra-7-anos-terracota-19-l-130169'),
-hd('seal19','Sellador acrílico IMPAC 19 L','IMPAC acrylic primer 19 L','cubeta 19 L','19 L pail',959,'s/impermeabilizante%20acr%C3%ADlico?pag=3')
+hd('seal19','Sellador acrílico IMPAC 19 L','IMPAC acrylic primer 19 L','cubeta 19 L','19 L pail',959,'s/impermeabilizante%20acr%C3%ADlico?pag=3'),
+{...hd("hd226869","Tabicón macizo Cemex 12 × 7 × 24.5 cm","Cemex solid concrete brick 12 × 7 × 24.5 cm","pza","unit",5,"p/tabicon-pesado-226869-226869","coapa"),masonry:true},
+{...hd("hd42348","Tabique Multex 6 Novaceramic 12 × 6 × 24 cm","Novaceramic Multex 6 brick 12 × 6 × 24 cm","pza","unit",4.8,"p/novaceramic-tabique-multex-6-6x12x24-42348","coapa"),masonry:true},
+{...hd("hd135111","Tabique Tabimax 12 Novaceramic 12 × 12 × 24 cm","Novaceramic Tabimax 12 brick 12 × 12 × 24 cm","pza","unit",8.4,"p/novaceramic-tabique-tabimax-12-12-x-12-x-24-cm-tabimax-12-135111","coapa"),masonry:true},
+{...hd("hd108203","Block Tabimax 15 Novaceramic 15 × 12 × 24 cm","Novaceramic Tabimax 15 block 15 × 12 × 24 cm","pza","unit",10.7,"p/novaceramic-block-tabimax-15-15-x-12-x-24-cm-tabimax-15-108203","coapa"),masonry:true},
+{...hd("hd135112","Tabicimbra 12 Novaceramic 12 × 12 × 24 cm","Novaceramic Tabicimbra 12 12 × 12 × 24 cm","pza","unit",7.6,"p/novaceramic-tabique-tabicimbra-12-12-x-12-x-24-cm-tabicimbra-12-135112","coapa"),masonry:true},
+{...hd("hd108204","Tabicimbra 15 Novaceramic 15 × 12 × 24 cm","Novaceramic Tabicimbra 15 15 × 12 × 24 cm","pza","unit",8.8,"p/novaceramic-tabique-tabicimbra-15-12-x-15-x-24-cm-tabicimbra-15-108204","coapa"),masonry:true},
+{...hd("hd433639","Novablock multiperforado 10 × 20 × 33 cm","Novablock multi-perforated 10 × 20 × 33 cm","pza","unit",14.3,"p/novaceramic-novablock-multiperforado-20-x-10-x-33-cm-10-nbm2010-433639","coapa"),masonry:true},
+{...hd("hd139118","Novablock multiperforado 12 × 20 × 33 cm","Novablock multi-perforated 12 × 20 × 33 cm","pza","unit",16.2,"p/novaceramic-novablock-multiperforado-12-20-x-12-x-33-cm-nbm2012-139118","coapa"),masonry:true},
+{...hd("hd433655","Ladrillo hueco Novaceramic 10 × 20 × 33 cm","Novaceramic hollow brick 10 × 20 × 33 cm","pza","unit",13.2,"p/novaceramic-ladrillo-10-20-x-10-cm-hueco-nbh2010-433655","coapa"),masonry:true},
+{...hd("hd139119","Novablock hueco 12 × 20 × 33 cm","Novablock hollow 12 × 20 × 33 cm","pza","unit",15.4,"p/novaceramic-novablock-hueco-12-20-x-12-x-33-hueco-nbh2012-139119","coapa"),masonry:true},
+hd("hd230912","Tarima Multex 224 pzas","Multex 224-unit pallet","tarima 224 pzas","224-unit pallet",2032,"p/tarima-224pz-multex-12x12x24-230912","coapa"),
+hd("hd230913","Tarima Vintex 224 pzas","Vintex 224-unit pallet","tarima 224 pzas","224-unit pallet",2109,"p/tarima-224pz-vintex-12x12x24-230913","coapa")
 ]};});
