@@ -2,10 +2,11 @@
 
 Free, open-source quantity takeoff and unit price analysis tools for architects, contractors and architecture students. Herramientas gratuitas de cuantificación de obra y análisis de precios unitarios (APU).
 
-## v0.9
+## v0.10
 
 - Español / English. Responsive workspace with mobile-first forms, live result summary, reset per calculator, clear unit/cost breakdown and category-filtered catalog.
 - Masonry: gross/net wall area, disjoint deductions for openings, columns and beams, real unit dimensions and joint width, rounded purchase quantities, geometric wet mortar estimate.
+- Drywall: straight non-loadbearing interior walls, one layer per face, adjustable panel dimensions, one/two faces, framing spacing and stock lengths, openings and additional framing, approximate board, stud, track, screw, tape and premixed joint-compound quantities. No structural/fire rating or detailed cut plan. The USG technical manual (wall material consumption table, 61 cm baseline spacing) is linked in the calculator. Nine additional Home Depot Mexico reference prices have been added; local availability and price must be confirmed.
 - Concrete: rectangular volume, repeated elements, waste and price.
 - Finishes: net surface, waste and price.
 - Unit pricing: editable material, labor, equipment and other resources, per-work-unit quantities and costs, overhead, profit, optional tax, project total, transfer quantities from calculators.
