@@ -20,3 +20,14 @@ test('masonry presets have distinct ids, positive editable dimensions and verifi
  assert.equal(catalog.pieces.find(p=>p.id==='hd702791').basis,'module');
  assert.equal(catalog.pieces.find(p=>p.id==='hd301004').joint,.2);
 });
+
+test('complete reviewed Home Depot panel category and additional listings',()=>{
+ const p=catalog.drywallPanels;
+ const category=['103065','173945','400783','808745','808739','746780','433718','128910','119072','119073','808742','808736','103067'];
+ assert.equal(p.length,17);
+ assert.equal(new Set(p.map(x=>x.sku)).size,17);
+ for(const sku of category)assert.ok(p.some(x=>x.sku===sku),'missing category SKU '+sku);
+ for(const x of p){assert.ok(x.width>0&&x.height>0&&x.thicknessMm>0);assert.ok(x.url.endsWith(x.sku)||x.url.includes(x.sku+'?'));assert.ok(x.es&&x.en);const ref=catalog.entries.find(e=>e.id===x.id);if(x.price===null){assert.equal(x.scope,'unavailable');assert.equal(ref,undefined)}else assert.equal(ref.price,x.price)}
+ assert.equal(p.filter(x=>x.system==='eps').length,2);
+ assert.equal(p.filter(x=>x.price===null).length,3);
+});
