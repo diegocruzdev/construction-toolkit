@@ -43,3 +43,10 @@ test('drywall one face keeps full frame; deductions only affect board coverage',
 test('drywall rejects invalid openings, layers, spacing and short studs',()=>{
  for(const x of [{openings:10},{faces:3},{studSpacing:0},{studSpacing:62},{studLength:2.44},{extraStuds:1.5},{panelHeight:0},{waste:-1}])assert.throws(()=>drywall({...partition,...x}));
 });
+
+test('specialty panel takeoff uses real area without interior framing assumptions',()=>{
+ const {panelTakeoff}=require('../calc.js');
+ const r=panelTakeoff({length:4,height:2.5,faces:1,panelWidth:1.15,panelHeight:2.44,waste:5,openings:0});
+ assert.equal(r.panels,4);assert.equal(r.area,10);assert.equal(r.studs,undefined);assert.equal(r.compound,undefined);
+ assert.throws(()=>panelTakeoff({length:4,height:2.5,faces:1,panelWidth:1.15,panelHeight:2.44,waste:5,openings:10}));
+});

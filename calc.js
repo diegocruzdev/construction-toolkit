@@ -39,6 +39,16 @@
     checked([gross,net,basePieces,pieces,mortarBase,mortar,cost]);
     return {gross,net,basePieces,pieces,mortarBase,mortar,cost};
   }
+  // Sheet quantities by area only, useful for specialty panels without assuming their assembly.
+  function panelTakeoff(v) {
+    requireAll([v.length,v.height,v.panelWidth,v.panelHeight],positive,'dimensions');
+    checked([v.openings,v.waste]);
+    if(![1,2].includes(v.faces)) throw new Error('drywallRange');
+    const gross=v.length*v.height, net=gross-v.openings;
+    if(!(net>0)) throw new Error('net');
+    const area=net*v.faces, panels=Math.ceil(area*(1+v.waste/100)/(v.panelWidth*v.panelHeight)-1e-9);
+    checked([gross,net,area,panels]);return {gross,net,area,panels};
+  }
   // Preliminary takeoff for a straight, non-loadbearing interior partition, one layer per face.
   function drywall(v) {
     requireAll([v.length,v.height,v.panelWidth,v.panelHeight,v.studLength,v.trackLength,v.studSpacing],positive,'dimensions');
@@ -98,5 +108,5 @@
     }
     result.groups=[...groups.values()];result.costs=[...costs.values()];checked([result.pieces,result.net,result.mortar,...result.costs.map(c=>c.amount)]);return result;
   }
-  return {openingsArea,masonry,drywall,concrete,surface,apu,summarizeWalls};
+  return {openingsArea,masonry,panelTakeoff,drywall,concrete,surface,apu,summarizeWalls};
 });

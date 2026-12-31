@@ -16,8 +16,8 @@ main{max-width:1288px;margin:0 auto;padding:26px 24px 40px}.workspace{display:gr
 <body>
 <header><div class="top"><span class="brand"><span class="brand-mark" aria-hidden="true">CT</span>Construction Toolkit</span><div><select id="language" class="language" aria-label="Idioma / Language"><option value="es">Español</option><option value="en">English</option></select></div></div><h1 class="headline" id="title"></h1><p id="intro"></p></header>
 <main><div class="workspace"><nav id="tabs" aria-label="Calculadoras / Calculators"></nav><div class="layout"><section class="panel" id="editor"></section><section class="panel result" aria-live="polite" id="output"></section></div></div><footer><span id="footer"></span> · <a href="https://github.com/diegocruzdev/construction-toolkit" id="repo"></a></footer><div class="mobile-result" id="mobile-result" hidden></div></main>
-<script src="calc.js?v=0.10"></script>
-<script src="catalog.js?v=0.10"></script>
+<script src="calc.js?v=0.11"></script>
+<script src="catalog.js?v=0.11"></script>
 <script src="budget.js"></script>
 <script>
 'use strict';
@@ -32,7 +32,7 @@ surfaceNote:T('Área rectangular menos exclusiones, con desperdicio configurable
 result:T('Resultado estimado','Estimated result'),pieces:T('piezas','units'),gross:T('Área bruta','Gross area'),net:T('Área neta','Net area'),netVolume:T('Volumen neto','Net volume'),basePieces:T('Piezas teóricas sin desperdicio','Theoretical units before waste'),mortar:T('Mortero húmedo estimado','Estimated wet mortar'),cost:T('Costo de materiales','Materials cost'),print:T('Imprimir / guardar PDF','Print / save PDF'),send:T('Enviar cantidades a APU','Send quantities to unit pricing'),
 name:T('Concepto','Work item'),unit:T('Unidad del concepto','Work unit'),projectQty:T('Cantidad de obra','Work quantity'),currency:T('Moneda (sin conversión automática)','Currency (no exchange conversion)'),resources:T('Insumos por unidad de obra','Resources per work unit'),resource:T('Insumo','Resource'),category:T('Categoría','Category'),material:T('Material','Material'),labor:T('Mano de obra','Labor'),equipment:T('Equipo','Equipment'),other:T('Otros','Other'),uom:T('Unidad','Unit'),qty:T('Cantidad por unidad','Quantity per work unit'),price:T('Precio unitario','Unit cost'),remove:T('Eliminar','Remove'),add:T('Agregar insumo','Add resource'),indirect:T('Indirectos (%)','Overhead (%)'),profit:T('Utilidad (%)','Profit (%)'),tax:T('Impuesto (%)','Tax (%)'),direct:T('Costo directo','Direct cost'),subtotal:T('Subtotal sin impuesto','Subtotal before tax'),unitPrice:T('Precio unitario total','Total unit price'),projectTotal:T('Importe de obra','Work amount'),apuNote:T('Indirectos sobre costo directo; utilidad sobre directo más indirectos; impuesto sobre el subtotal. Los porcentajes son editables; no representan una norma fiscal ni un contrato específico. Captura rendimientos y precios reales. Las cantidades transferidas promedian el desperdicio y el redondeo del proyecto original.','Overhead applied to direct cost; profit to direct plus overhead; tax to the subtotal. Rates are editable and do not represent a specific tax rule or contract. Enter actual productivity and prices. Imported quantities average the original project’s waste and rounding.'),
 blocks:T('Bloques / ladrillos','Masonry units'),mortarItem:T('Mortero húmedo','Wet mortar'),concreteItem:T('Concreto','Concrete'),surfaceItem:T('Recubrimiento','Finish material'),defaultName:T('Concepto de obra','Work item'),blank:T('Nuevo insumo','New resource'),noPrices:T('Precios de referencia no incluidos; captura tus propios costos.','No reference prices are supplied; enter your own costs.'),
-footer:T('v0.10 · Estimaciones preliminares. No sustituye planos, especificaciones ni revisión profesional.','v0.10 · Preliminary estimates. Does not replace drawings, specifications or professional review.'),repo:T('Código y colaboración','Source & contributions'),
+footer:T('v0.11 · Estimaciones preliminares. No sustituye planos, especificaciones ni revisión profesional.','v0.11 · Preliminary estimates. Does not replace drawings, specifications or professional review.'),repo:T('Código y colaboración','Source & contributions'),
 dimensions:T('Ingresa dimensiones positivas.','Enter positive dimensions.'),range:T('Ingresa valores no negativos y finitos.','Enter finite, non-negative values.'),contactError:T('El contacto debe estar entre 0 y 100%.','Contact must be between 0 and 100%.'),netError:T('Las exclusiones deben ser menores que el área total.','Exclusions must be smaller than the total area.'),countError:T('La cantidad de elementos debe ser un entero positivo.','Element count must be a positive integer.'),invalid:T('Completa todos los campos numéricos con valores válidos.','Complete all numerical fields with valid values.'),confirmTransfer:T('Esto reemplazará el concepto y los insumos de tu APU actual. ¿Continuar?','This will replace your current work item and resources. Continue?')
 };
 let lang='es',mode='wall',currency='MXN';
@@ -88,9 +88,18 @@ drywallNote:T('Estimación para muro interior recto no portante, una capa por ca
 drywallRates:T('Consumos orientativos basados en el manual USG, con separación base de 61 cm. Ajusta los perfiles y consumibles a la ficha del sistema.','Indicative consumption based on the USG manual, with 61 cm baseline spacing. Verify framing and consumables against the system specifications.'),
 drywallManual:T('Consultar manual técnico USG','View USG technical manual'),drywallMaterials:T('Tablaroca y perfilería','Drywall and metal framing'),drywallPriceNote:T('Consulta los precios de referencia en Catálogo CDMX o lleva las cantidades a APU para introducir tus precios.','See reference prices in the Mexico City catalog or send quantities to unit pricing to enter your own prices.')
 });
+Object.assign(dict,{
+drywallPanel:T('Elige el panel de Home Depot','Choose a Home Depot panel'),drywallIntro:T('Calcula cuántos paneles necesitas. Selecciona el producto y captura las medidas del muro.','Estimate how many boards you need. Select a product and enter wall dimensions.'),
+dryPanelInterior:T('Yeso interior','Interior gypsum'),dryPanelCement:T('Cemento','Cement board'),dryPanelExterior:T('Yeso con fibra de vidrio exterior','Exterior glass-mat gypsum'),dryPanelEps:T('Poliestireno con malla','Mesh-reinforced EPS'),dryPanelUnavailable:T('Ficha sin disponibilidad','Unavailable listing'),dryPanelCustom:T('Personalizado — yeso interior','Custom — interior gypsum'),dryPanelCustomOnly:T('Personalizado — solo paneles','Custom — panels only'),
+dryPanelOnlyNote:T('Este sistema necesita su propia especificación. Solo se calcula el número de paneles por área; no se estiman postes, canales, tornillos, mortero, malla ni refuerzos.','This system needs its own specification. Only board quantity by area is estimated; no studs, tracks, screws, mortar, mesh or reinforcement are estimated.'),
+dryEpsNote:T('El panel Covintec forma el muro completo, no una placa por cada cara. Se cuenta una sola vez por superficie de muro.','Covintec forms the whole wall, not one sheet per face. Each wall area is counted once.'),
+drySelectSource:T('Ficha del producto','Product information'),dryPanelRef:T('Referencia por panel (MXN)','Reference price per board (MXN)'),dryPanelSubtotal:T('Solo paneles (referencia MXN)','Boards only (MXN reference)'),dryPanelPriceUnavailable:T('Sin precio verificado; la ficha indica que no está disponible.','No verified price; the listing reports it is unavailable.'),
+dryPanelPriceCaveat:T('Precio orientativo del 30/12/2026. Confirma existencia y precio en CDMX; no incluye los demás materiales.','Indicative price as of Dec 30, 2026. Confirm availability and price in Mexico City; other materials are not included.'),
+dryPanelSourceCatalog:T('Ver catálogo de paneles Home Depot','View Home Depot panel catalog'),dryPanelDimensions:T('Dimensiones de catálogo; selecciona Personalizado para cambiarlas.','Catalog dimensions; select Custom to change them.'),dryPanelCount:T('Paneles necesarios','Boards needed'),dryPanelThickness:T('Espesor del panel','Board thickness')
+});
 const tr=k=>(dict[k]||[k,k])[lang==='es'?0:1];
 const state={
-drywall:{length:NaN,height:NaN,faces:2,panelType:'regular',panelWidth:1.22,panelHeight:2.44,studSpacing:61,studLength:3.05,trackLength:3.05,openings:0,waste:5,extraStuds:0,extraTrack:0,advancedOpen:false},
+drywall:{length:NaN,height:NaN,faces:2,panelType:'dryBoard',panelWidth:1.22,panelHeight:2.44,studSpacing:61,studLength:3.05,trackLength:3.05,openings:0,waste:5,extraStuds:0,extraTrack:0,advancedOpen:false},
 wall:{pieceType:'custom',length:NaN,height:NaN,openings:0,columns:0,beams:0,pieceLength:NaN,pieceHeight:NaN,thickness:NaN,joint:1,waste:5,mortarWaste:10,contact:100,piecePrice:0,mortarPrice:0,openingMode:'guided',openingRows:[],manualOpeningArea:0,openingsOpen:false,advancedOpen:false},
 concrete:{length:NaN,width:NaN,depth:NaN,count:1,waste:5,price:0},
 surface:{length:NaN,width:NaN,openings:0,waste:5,price:0},
@@ -206,23 +215,38 @@ function renderWall(ed){
  const add=button(editingWallId===null?'sumWall':'saveWall',addWall,'primary wall-add');add.id='sum-wall';ed.append(add,node('p',tr('addedWallsHint'),'note'));
  calculate()
 }
+const dryPanelById=id=>MaterialCatalog.drywallPanels.find(p=>p.id===id);
+const dryPanelOnly=v=>v.panelType==='customOnly'||!!(dryPanelById(v.panelType)&&dryPanelById(v.panelType).system!=='interior');
+const dryEps=v=>dryPanelById(v.panelType)?.system==='eps';
+const dryPanelCategory=p=>tr({interior:'dryPanelInterior',cement:'dryPanelCement',exterior:'dryPanelExterior',eps:'dryPanelEps'}[p.system]);
+const dryPanelFormat=p=>p[lang]+' · '+p.thickness+' · '+n(p.width)+' × '+n(p.height)+' m';
+const mxn=x=>new Intl.NumberFormat(lang==='es'?'es-MX':'en-US',{style:'currency',currency:'MXN'}).format(x);
 function renderDrywall(ed){
- const v=state.drywall, grid=node('div',undefined,'fields');
+ const v=state.drywall, grid=node('div',undefined,'fields'), p=dryPanelById(v.panelType), only=dryPanelOnly(v), eps=dryEps(v);
  const field=(key,label=key)=>input(tr(label),v[key],x=>v[key]=x);
  ed.append(node('p',tr('drywallIntro'),'note'),grid);
  grid.style.marginTop='18px';
+ const options=MaterialCatalog.drywallPanels.map(p=>[p.id,dryPanelFormat(p)+' · '+dryPanelCategory(p)+(p.price===null?' · '+tr('dryPanelUnavailable'):'')]);
+ const panel=select(tr('drywallPanel'),[...options,['custom',tr('dryPanelCustom')],['customOnly',tr('dryPanelCustomOnly')]],v.panelType,x=>{
+   v.panelType=x;const selected=dryPanelById(x);v.panelWidth=selected?.width??NaN;v.panelHeight=selected?.height??NaN;v.faces=dryEps(v)?1:2;render();
+ });panel.className='full';grid.append(panel);
+ if(p){const desc=node('div',undefined,'full');desc.append(node('p',dryPanelCategory(p)+' · SKU '+p.sku+' · '+tr('dryPanelThickness')+': '+p.thickness+' ('+n(p.thicknessMm)+' mm)','note'),node('p',p.price===null?tr('dryPanelPriceUnavailable'):tr('dryPanelRef')+': '+mxn(p.price),'note'),sourceLink(p.url,tr('drySelectSource')));grid.append(desc)}
  grid.append(field('length','wallLength'),field('height','wallHeight'));
- const faces=select(tr('drywallFaces'),[['2',tr('drywallTwo')],['1',tr('drywallOne')]],String(v.faces),x=>{v.faces=Number(x);calculate()});faces.className='full';grid.append(faces);
- const panel=select(tr('drywallPanel'),[['regular',tr('drywallRegular')],['moisture',tr('drywallMoisture')],['fire',tr('drywallFire')],['custom',tr('pieceCustom')]],v.panelType,x=>{v.panelType=x;if(x!=='custom'){v.panelWidth=1.22;v.panelHeight=2.44}else{v.panelWidth=NaN;v.panelHeight=NaN}render()});panel.className='full';grid.append(panel);
- for(const k of ['panelWidth','panelHeight'])grid.append(input(tr(k),v[k],x=>{v[k]=x;v.panelType='custom';panel.querySelector('select').value='custom'}));
- grid.append(select(tr('studSpacing'),[['61','61 cm'],['40.6','40.6 cm']],String(v.studSpacing),x=>{v.studSpacing=Number(x);calculate()}),field('waste','basicWaste'));
+ if(!eps){const faces=select(tr('drywallFaces'),[['2',tr('drywallTwo')],['1',tr('drywallOne')]],String(v.faces),x=>{v.faces=Number(x);calculate()});faces.className='full';grid.append(faces)}else{const note=node('p',tr('dryEpsNote'),'note full');grid.append(note)}
+ for(const k of ['panelWidth','panelHeight']){const wrap=field(k);if(p)wrap.querySelector('input').readOnly=true;grid.append(wrap)}
+ if(p)grid.append(node('p',tr('dryPanelDimensions'),'note full'));
+ if(!only)grid.append(select(tr('studSpacing'),[['61','61 cm'],['40.6','40.6 cm']],String(v.studSpacing),x=>{v.studSpacing=Number(x);calculate()}));
+ grid.append(field('waste','basicWaste'));
  const details=node('details',undefined,'optional');details.open=v.advancedOpen;details.ontoggle=()=>v.advancedOpen=details.open;details.append(node('summary',tr('drywallAdvanced')));
- const body=node('div',undefined,'optional-body'), more=node('div',undefined,'fields');body.append(node('p',tr('drywallOpeningNote'),'note'),more);for(const k of ['openings','extraStuds','extraTrack','studLength','trackLength'])more.append(field(k,k==='openings'?'openingArea':k));details.append(body);ed.append(details);
- ed.append(node('p',tr('drywallNote'),'note'),node('p',tr('drywallRates'),'note'),sourceLink('https://www.usg.com/content/dam/USG_Marketing_Communications/mexico/product_promotional_materials/finished_assets/manual-tecnico-usg-tablaroca-es.pdf#page=29',tr('drywallManual')));
+ const body=node('div',undefined,'optional-body'), more=node('div',undefined,'fields');if(!only)body.append(node('p',tr('drywallOpeningNote'),'note'));body.append(more);for(const k of only?['openings']:['openings','extraStuds','extraTrack','studLength','trackLength'])more.append(field(k,k==='openings'?'openingArea':k));details.append(body);ed.append(details);
+ if(only)ed.append(node('p',tr('dryPanelOnlyNote'),'note'));else ed.append(node('p',tr('drywallNote'),'note'),node('p',tr('drywallRates'),'note'),sourceLink('https://www.usg.com/content/dam/USG_Marketing_Communications/mexico/product_promotional_materials/finished_assets/manual-tecnico-usg-tablaroca-es.pdf#page=29',tr('drywallManual')));
+ ed.append(node('p',tr('dryPanelPriceCaveat'),'note'),sourceLink('https://www.homedepot.com.mx/b/materiales-de-construccion/sistema-ligero-de-construccion/panel-de-yeso-y-cemento?storeId=10351',tr('dryPanelSourceCatalog')));
  calculate();
 }
 function drywallItems(r){
- return [['drywallPanels',r.panels,tr('pieces')],['drywallStuds',r.studs,tr('pieces')],['drywallTracks',r.tracks,tr('pieces')],['drywallPanelScrews',r.panelScrews,tr('pieces')],['drywallFrameScrews',r.frameScrews,tr('pieces')],['drywallTape',r.tape,'m'],['drywallCompound',r.compound,'kg']];
+ const rows=[['drywallPanels',r.panels,tr('pieces')]];
+ if(!dryPanelOnly(state.drywall))rows.push(['drywallStuds',r.studs,tr('pieces')],['drywallTracks',r.tracks,tr('pieces')],['drywallPanelScrews',r.panelScrews,tr('pieces')],['drywallFrameScrews',r.frameScrews,tr('pieces')],['drywallTape',r.tape,'m'],['drywallCompound',r.compound,'kg']);
+ return rows;
 }
 function renderApu(grid,ed){
 const a=state.apu;
@@ -246,11 +270,11 @@ if(mode==='wall'){
 
  v.openings=wallDeduction(v);const opening=$('wall-opening-summary');if(opening)opening.textContent=tr('openingSummary')+': '+n(v.openings)+' m²';
  result=Toolkit.masonry(v);if(add)add.disabled=false
-}else if(mode==='drywall')result=Toolkit.drywall(v);else if(mode==='concrete')result=Toolkit.concrete(v);else if(mode==='surface')result=Toolkit.surface(v);else result=Toolkit.apu(v.items,v,v.projectQty);
+}else if(mode==='drywall')result=dryPanelOnly(v)?Toolkit.panelTakeoff({...v,faces:dryEps(v)?1:v.faces}):Toolkit.drywall(v);else if(mode==='concrete')result=Toolkit.concrete(v);else if(mode==='surface')result=Toolkit.surface(v);else result=Toolkit.apu(v.items,v,v.projectQty);
 const line=(key,val)=>{const div=node('div',undefined, key==='cost'||key==='projectTotal'?'line total-line':'line');div.append(node('strong',tr(key)),node('span',val));out.append(div)};
 const hero=(label,val)=>{out.append(node('div',tr(label),'tag'),node('div',val,'estimate'));mobileSummary(val)};
 if(mode==='wall'){hero('piecesNeeded',n(result.pieces,0)+' '+tr('pieces'));line('gross',n(result.gross)+' m²');line('deducted',n(result.gross-result.net)+' m²');line('net',n(result.net)+' m²');line('mortar',n(result.mortar,5)+' m³');if(v.piecePrice>0)line('unitsCost',cash(result.pieces*v.piecePrice));if(v.mortarPrice>0)line('mortarCost',cash(result.mortar*v.mortarPrice));line('cost',v.piecePrice>0||v.mortarPrice>0?cash(result.cost):tr('notIncluded'));if(v.piecePrice>0||v.mortarPrice>0)line('costByUnit',cash(result.cost/result.net));if(v.piecePrice>0&&v.mortarPrice===0)out.append(node('p',tr('advancedPriceNote'),'note'))}
-else if(mode==='drywall'){hero('drywallPanels',n(result.panels,0)+' '+tr('pieces'));line('net',n(result.net)+' m²');line('drywallArea',n(result.area)+' m²');for(const [key,qty,unit] of drywallItems(result).slice(1))line(key,n(qty,unit==='m'||unit==='kg'?2:0)+' '+unit);out.append(node('p',tr('drywallPriceNote'),'note'));}
+else if(mode==='drywall'){hero('dryPanelCount',n(result.panels,0)+' '+tr('pieces'));line('net',n(result.net)+' m²');line('drywallArea',n(result.area)+' m²');for(const [key,qty,unit] of drywallItems(result).slice(1))line(key,n(qty,unit==='m'||unit==='kg'?2:0)+' '+unit);const p=dryPanelById(v.panelType);if(p?.price>0)line('dryPanelSubtotal',mxn(result.panels*p.price));if(dryPanelOnly(v))out.append(node('p',tr('dryPanelOnlyNote'),'note'));out.append(node('p',tr('drywallPriceNote'),'note'));}
 else if(mode==='concrete'||mode==='surface'){const u=mode==='concrete'?' m³':' m²';hero(mode,n(result.qty)+u);line(mode==='concrete'?'netVolume':'net',n(result.net)+u);line('cost',v.price>0?cash(result.cost):tr('notIncluded'))}
 else{hero('unitPrice',cash(result.unit)+' / '+(v.unit||'—'));for(const item of result.lines)line(item.name||tr('blank'),cash(item.amount));for(const key of ['material','labor','equipment','other'])line(key,cash(result.lines.filter(x=>x.category===key).reduce((s,x)=>s+x.amount,0)));for(const key of ['direct','indirect','profit','subtotal','tax'])line(key,cash(result[key]));line('projectTotal',cash(result.total));if(v.items.some(x=>x.catalogPrice))out.append(node('p',tr('taxWarning'),'note'))}
 const actions=node('div',undefined,'actions');if(mode==='wall')actions.append(button(editingWallId===null?'sumWall':'saveWall',addWall,'primary wall-add-result'));if(mode!=='apu')actions.append(button('send',()=>transfer(result),'primary'));else actions.append(button('importApu',()=>addApuToBudget(result),'primary'));actions.append(button('print',()=>window.print(),'secondary'));out.append(actions);
@@ -317,7 +341,10 @@ if(!window.confirm(tr('confirmTransfer')))return;
 const s=state[mode],a=state.apu;
 const res=(name,unit,qty,price)=>({name:tr(name),category:'material',unit,qty,price});
 a.name=tr(mode);a.unit=mode==='concrete'?'m³':'m²';a.projectQty=r.net;
-a.items=mode==='drywall'?drywallItems(r).map(([key,qty,unit])=>res(key,unit,qty/r.net,0)):mode==='wall'?[{...{...res('blocks',tr('pieces'),r.pieces/r.net,s.piecePrice),name:pieceById(s.pieceType)?pieceName(pieceById(s.pieceType)):tr('blocks')},catalogPrice:s.catalogPrice||false},res('mortarItem','m³',r.mortar/r.net,s.mortarPrice)]:[res(mode==='concrete'?'concreteItem':'surfaceItem',a.unit,r.qty/r.net,s.price)];
+a.items=mode==='drywall'?drywallItems(r).map(([key,qty,unit],i)=>{
+ const p=i===0?dryPanelById(s.panelType):null;
+ return {...res(key,unit,qty/r.net,p?.price&&currency==='MXN'?p.price:0),...(p?{name:dryPanelFormat(p)+' · SKU '+p.sku,catalogPrice:p.price&&currency==='MXN'?'unknown':false}:{})};
+ }):mode==='wall'?[{...{...res('blocks',tr('pieces'),r.pieces/r.net,s.piecePrice),name:pieceById(s.pieceType)?pieceName(pieceById(s.pieceType)):tr('blocks')},catalogPrice:s.catalogPrice||false},res('mortarItem','m³',r.mortar/r.net,s.mortarPrice)]:[res(mode==='concrete'?'concreteItem':'surfaceItem',a.unit,r.qty/r.net,s.price)];
 mode='apu';render()
 }
 $('language').onchange=e=>{lang=e.target.value;render()};render();

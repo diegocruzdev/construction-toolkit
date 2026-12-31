@@ -71,6 +71,28 @@ test('all seven tabs render and APU can be imported into a local budget',()=>{
  els.output.querySelectorAll('button').find(b=>b.textContent==='Enviar cantidades a APU').click();
  assert.equal(vm.runInContext('state.apu.items.length',ctx),7);
  assert.equal(vm.runInContext('state.apu.projectQty',ctx),10);
+ assert.equal(vm.runInContext('state.apu.items[0].price',ctx),217);
+ els.tabs.children[6].click();
+ const presets=els.editor.querySelectorAll('select')[0];
+ assert.equal(presets.children.length,19);
+ presets.value='dryCovintec2';presets.onchange();
+ assert.equal(vm.runInContext('state.drywall.faces',ctx),1);
+ assert.equal(vm.runInContext('state.drywall.panelWidth',ctx),1.15);
+ assert.equal(els['mobile-result'].children[0].textContent,'4 piezas');
+ assert.ok(!els.output.querySelectorAll('strong').some(x=>x.textContent==='Postes metálicos'));
+ els.output.querySelectorAll('button').find(b=>b.textContent==='Enviar cantidades a APU').click();
+ assert.equal(vm.runInContext('state.apu.items.length',ctx),1);
+ assert.equal(vm.runInContext('state.apu.items[0].price',ctx),945);
+ els.tabs.children[6].click();
+ const unavailable=els.editor.querySelectorAll('select')[0];unavailable.value='dryTypeX12';unavailable.onchange();
+ assert.ok(els.editor.querySelectorAll('p').some(p=>p.textContent.includes('Sin precio verificado')));
+ els.output.querySelectorAll('button').find(b=>b.textContent==='Enviar cantidades a APU').click();
+ assert.equal(vm.runInContext('state.apu.items[0].price',ctx),0);
+ els.tabs.children[6].click();
+ const custom=els.editor.querySelectorAll('select')[0];custom.value='custom';custom.onchange();
+ assert.ok(vm.runInContext('Number.isNaN(state.drywall.panelWidth)',ctx));
+ assert.equal(els['mobile-result'].hidden,true);
+
  els.tabs.children[1].click();
  const ref=els.editor.querySelectorAll('select')[1];ref.value='concrete25';ref.onchange();
  const entries=els.editor.querySelectorAll('input');entries[1].value='12';entries[1].oninput();
