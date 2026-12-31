@@ -17,3 +17,12 @@ test('guided door and window deductions from dimensions',()=>{
  const {openingsArea}=require('../calc.js');near(openingsArea([{width:.9,height:2.1,count:1},{width:1.2,height:1,count:2}]),4.29);
  near(openingsArea([]),0);assert.throws(()=>openingsArea([{width:0,height:1,count:1}]));assert.throws(()=>openingsArea([{width:1,height:1,count:1.5}]));
 });
+
+test('accumulate independent walls, grouping sizes and currencies without merging costs',()=>{
+ const a={...wall,length:12.4},b={...wall,length:8.98,openingRows:[],openings:1.2};
+ const {summarizeWalls}=require('../calc.js');
+ const total=summarizeWalls([{currency:'MXN',wall:a},{currency:'MXN',wall:b}]);
+ assert.equal(total.pieces,masonry(a).pieces+masonry(b).pieces);near(total.net,masonry(a).net+masonry(b).net);near(total.mortar,masonry(a).mortar+masonry(b).mortar);near(total.costs[0].amount,masonry(a).cost+masonry(b).cost);
+ const split=summarizeWalls([{currency:'MXN',wall:a},{currency:'USD',wall:{...b,thickness:15,piecePrice:0}}]);
+ assert.equal(split.groups.length,2);assert.equal(split.costs.length,2);assert.equal(split.costs[1].partial,true);
+});
