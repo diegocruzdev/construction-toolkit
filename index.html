@@ -15,11 +15,27 @@ main{max-width:1288px;margin:0 auto;padding:26px 24px 40px}.workspace{display:gr
 
 .module-tools{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}.module-tools button{font-size:13px;padding:8px 10px;min-height:39px}.module-tools button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}.work-entry{border:1px solid var(--rule);border-radius:11px;padding:14px;margin-top:14px;background:#fbfcfb}.work-entry .fields{margin-top:10px}.work-entry-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:7px}.work-entry-head button{font-size:12px}.work-sources{display:flex;flex-direction:column;gap:8px;font-size:13px}.work-sources a{overflow-wrap:anywhere}.work-result-row{padding:11px 0;border-bottom:1px solid #c7d8c8}.work-result-row strong{display:block}.work-result-row small{color:var(--muted)}@media(max-width:720px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}nav button:last-child{grid-column:1/-1}.module-tools button{flex:1 1 42%}}
 
-/* Keep paired controls on the same bottom baseline even when labels wrap. */
+/* Shared form geometry: captions may wrap, but paired controls share one baseline. */
 .fields,.item{align-items:stretch}
-.fields>label,.item>label{display:flex;flex-direction:column;gap:6px;min-width:0;overflow-wrap:anywhere}
-.fields>label>input,.fields>label>select,.item>label>input,.item>label>select{margin: auto 0 0;flex:0 0 48px;height:48px;min-height:48px;width:100%;max-width:100%}
-@media print{.fields>label>input,.fields>label>select,.item>label>input,.item>label>select{height:auto;min-height:0;flex:0 0 auto}}
+.item{grid-template-columns:repeat(2,minmax(0,1fr))}
+#editor label{display:grid;grid-template-rows:1fr 48px;gap:6px;align-self:stretch;min-width:0;overflow-wrap:anywhere}
+#editor .field-caption{align-self:start;min-width:0}
+#editor label>input,#editor label>select{
+  display:block;box-sizing:border-box;-webkit-appearance:none;appearance:none;
+  width:100%;min-width:0;max-width:100%;height:48px;min-height:48px;max-height:48px;
+  padding:0 11px;margin:0;line-height:normal;border-radius:8px;align-self:end
+}
+#editor label>select{
+  padding-right:30px;
+  background-image:linear-gradient(45deg,transparent 50%,#314942 50%),linear-gradient(135deg,#314942 50%,transparent 50%);
+  background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;
+  background-size:5px 5px;background-repeat:no-repeat
+}
+@media(max-width:720px){#editor label>input,#editor label>select{font-size:16px;padding-left:9px}}
+@media print{
+  #editor label{grid-template-rows:auto auto}
+  #editor label>input,#editor label>select{height:auto;min-height:0;max-height:none;padding:2px;background-image:none}
+}
 </style></head>
 <body>
 <header><div class="top"><span class="brand"><span class="brand-mark" aria-hidden="true">CT</span>Construction Toolkit</span><div><select id="language" class="language" aria-label="Idioma / Language"><option value="es">Español</option><option value="en">English</option></select></div></div><h1 class="headline" id="title"></h1><p id="intro"></p></header>
@@ -40,7 +56,7 @@ surfaceNote:T('Área rectangular menos exclusiones, con desperdicio configurable
 result:T('Resultado estimado','Estimated result'),pieces:T('piezas','units'),gross:T('Área bruta','Gross area'),net:T('Área neta','Net area'),netVolume:T('Volumen neto','Net volume'),basePieces:T('Piezas teóricas sin desperdicio','Theoretical units before waste'),mortar:T('Mortero húmedo estimado','Estimated wet mortar'),cost:T('Costo de materiales','Materials cost'),print:T('Imprimir / guardar PDF','Print / save PDF'),send:T('Enviar cantidades a APU','Send quantities to unit pricing'),
 name:T('Concepto','Work item'),unit:T('Unidad del concepto','Work unit'),projectQty:T('Cantidad de obra','Work quantity'),currency:T('Moneda (sin conversión automática)','Currency (no exchange conversion)'),resources:T('Insumos por unidad de obra','Resources per work unit'),resource:T('Insumo','Resource'),category:T('Categoría','Category'),material:T('Material','Material'),labor:T('Mano de obra','Labor'),equipment:T('Equipo','Equipment'),other:T('Otros','Other'),uom:T('Unidad','Unit'),qty:T('Cantidad por unidad','Quantity per work unit'),price:T('Precio unitario','Unit cost'),remove:T('Eliminar','Remove'),add:T('Agregar insumo','Add resource'),indirect:T('Indirectos (%)','Overhead (%)'),profit:T('Utilidad (%)','Profit (%)'),tax:T('Impuesto (%)','Tax (%)'),direct:T('Costo directo','Direct cost'),subtotal:T('Subtotal sin impuesto','Subtotal before tax'),unitPrice:T('Precio unitario total','Total unit price'),projectTotal:T('Importe de obra','Work amount'),apuNote:T('Indirectos sobre costo directo; utilidad sobre directo más indirectos; impuesto sobre el subtotal. Los porcentajes son editables; no representan una norma fiscal ni un contrato específico. Captura rendimientos y precios reales. Las cantidades transferidas promedian el desperdicio y el redondeo del proyecto original.','Overhead applied to direct cost; profit to direct plus overhead; tax to the subtotal. Rates are editable and do not represent a specific tax rule or contract. Enter actual productivity and prices. Imported quantities average the original project’s waste and rounding.'),
 blocks:T('Bloques / ladrillos','Masonry units'),mortarItem:T('Mortero húmedo','Wet mortar'),concreteItem:T('Concreto','Concrete'),surfaceItem:T('Recubrimiento','Finish material'),defaultName:T('Concepto de obra','Work item'),blank:T('Nuevo insumo','New resource'),noPrices:T('Precios de referencia no incluidos; captura tus propios costos.','No reference prices are supplied; enter your own costs.'),
-footer:T('v0.13 · Estimaciones preliminares. No sustituye planos, especificaciones ni revisión profesional.','v0.13 · Preliminary estimates. Does not replace drawings, specifications or professional review.'),repo:T('Código y colaboración','Source & contributions'),
+footer:T('v0.14 · Estimaciones preliminares. No sustituye planos, especificaciones ni revisión profesional.','v0.14 · Preliminary estimates. Does not replace drawings, specifications or professional review.'),repo:T('Código y colaboración','Source & contributions'),
 dimensions:T('Ingresa dimensiones positivas.','Enter positive dimensions.'),range:T('Ingresa valores no negativos y finitos.','Enter finite, non-negative values.'),contactError:T('El contacto debe estar entre 0 y 100%.','Contact must be between 0 and 100%.'),netError:T('Las exclusiones deben ser menores que el área total.','Exclusions must be smaller than the total area.'),countError:T('La cantidad de elementos debe ser un entero positivo.','Element count must be a positive integer.'),invalid:T('Completa todos los campos numéricos con valores válidos.','Complete all numerical fields with valid values.'),confirmTransfer:T('Esto reemplazará el concepto y los insumos de tu APU actual. ¿Continuar?','This will replace your current work item and resources. Continue?')
 };
 let lang='es',mode='wall',currency='MXN';
@@ -169,8 +185,8 @@ const $=id=>document.getElementById(id);
 function node(tag,text,cls){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el}
 const n=(x,d=3)=>new Intl.NumberFormat(lang==='es'?'es-MX':'en-US',{maximumFractionDigits:d}).format(x);
 function cash(x){try{return new Intl.NumberFormat(lang==='es'?'es-MX':'en-US',{style:'currency',currency}).format(x)}catch{return n(x,2)+' '+currency}}
-function input(label,value,cb,type='number'){const wrap=node('label',label);const el=node('input');el.type=type;el.value=type==='number'&&!Number.isFinite(value)?'':value;if(type==='number'){el.step='any';el.min='0';el.inputMode='decimal';el.required=true;el.placeholder=Number.isNaN(value)?'—':' '}el.oninput=()=>{cb(type==='number'?(el.value===''?NaN:Number(el.value)):el.value);calculate()};wrap.append(el);return wrap}
-function select(label,opts,value,cb){const wrap=node('label',label),el=node('select');for(const [v,l] of opts){const o=node('option',l);o.value=v;el.append(o)}el.value=value;el.onchange=()=>cb(el.value);wrap.append(el);return wrap}
+function input(label,value,cb,type='number'){const wrap=node('label');wrap.append(node('span',label,'field-caption'));const el=node('input');el.type=type;el.value=type==='number'&&!Number.isFinite(value)?'':value;if(type==='number'){el.step='any';el.min='0';el.inputMode='decimal';el.required=true;el.placeholder=Number.isNaN(value)?'—':' '}el.oninput=()=>{cb(type==='number'?(el.value===''?NaN:Number(el.value)):el.value);calculate()};wrap.append(el);return wrap}
+function select(label,opts,value,cb){const wrap=node('label'),el=node('select');wrap.append(node('span',label,'field-caption'));for(const [v,l] of opts){const o=node('option',l);o.value=v;el.append(o)}el.value=value;el.onchange=()=>cb(el.value);wrap.append(el);return wrap}
 function button(key,cb,cls){const b=node('button',tr(key),cls);b.type='button';b.onclick=cb;return b}
 function mobileSummary(value){const bar=$('mobile-result');if(!bar)return;bar.hidden=!value;bar.replaceChildren();if(value)bar.append(node('span',value),button('viewResults',()=>{$('output').scrollIntoView({behavior:'smooth',block:'start'})},'primary'))}
 function currencyControl(){return select(tr('currency'),['MXN','USD','EUR','CAD','COP','ARS','CLP','PEN','GBP'].map(x=>[x,x]),currency,x=>{if(x!==currency&&!window.confirm(tr('currencyChange'))){render();return}if(x!==currency){for(const [v,k,p] of [[state.wall,'mortarReference','mortarPrice'],[state.concrete,'concreteReference','price'],[state.surface,'surfaceReference','price']])if(v[k]){delete v[k];v[p]=0}for(const k of Object.keys(workKinds))for(const row of state[k].rows)if(row.catalogPrice){row.catalogPrice=false;row.price=0}if(state.wall.catalogPrice){state.wall.piecePrice=0;state.wall.catalogPrice=false;delete state.wall.catalogMaterial}}currency=x;render()})}
