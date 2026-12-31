@@ -1,6 +1,6 @@
 // Lightweight DOM stub: verifies render paths and state transitions, not browser layout.
 const {test}=require('node:test'), assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
-test('all six tabs render and APU can be imported into a local budget',()=>{
+test('all seven tabs render and APU can be imported into a local budget',()=>{
  class El{
   constructor(tag){this.tag=tag;this.children=[];this.style={};this.classList={toggle(){}};this.value='';this.textContent=''}
   append(...xs){this.children.push(...xs)} replaceChildren(...xs){this.children=[...xs]} setAttribute(){} remove(){} click(){this.onclick?.()}
@@ -12,7 +12,7 @@ test('all six tabs render and APU can be imported into a local budget',()=>{
  const ctx=vm.createContext({Toolkit:require('../calc.js'),MaterialCatalog:require('../catalog.js'),Budget:require('../budget.js'),document:{body:new El('body'),documentElement:{},getElementById:k=>els[k]||els.editor.querySelectorAll('button').find(x=>x.id===k),createElement:t=>new El(t)},localStorage:{getItem:k=>mem.get(k)||null,setItem:(k,v)=>mem.set(k,v)},window:{confirm:()=>true,alert:()=>{}},console});
  const source=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8').match(/<script>\s*([\s\S]*?)<\/script>/)[1];
  vm.runInContext(source,ctx);
- assert.equal(els.tabs.children.length,6);
+ assert.equal(els.tabs.children.length,7);
  assert.equal(els.editor.querySelectorAll('details').length,2);
  assert.ok(els.editor.querySelectorAll('details').every(x=>x.open===false));
  assert.ok(vm.runInContext("['length','height','pieceLength','pieceHeight','thickness'].every(k=>Number.isNaN(state.wall[k]))",ctx));
@@ -62,7 +62,15 @@ test('all six tabs render and APU can be imported into a local budget',()=>{
  assert.equal(vm.runInContext('wallList[0].wall.length',ctx),10);
  els.output.querySelectorAll('button').find(b=>b.textContent==='Quitar muro').click();
  assert.equal(vm.runInContext('wallList.length',ctx),1);
- for(let i=0;i<6;i++){els.tabs.children[i].click();assert.ok(els.output.children.length>0);}
+ for(let i=0;i<7;i++){els.tabs.children[i].click();assert.ok(els.output.children.length>0);}
+ els.tabs.children[6].click();
+ assert.equal(els.output.children[1].textContent,'Introduce las medidas para calcular.');
+ vm.runInContext("Object.assign(state.drywall,{length:4,height:2.5});calculate()",ctx);
+ assert.equal(els['mobile-result'].children[0].textContent,'8 piezas');
+ assert.equal(vm.runInContext('Toolkit.drywall(state.drywall).studs',ctx),9);
+ els.output.querySelectorAll('button').find(b=>b.textContent==='Enviar cantidades a APU').click();
+ assert.equal(vm.runInContext('state.apu.items.length',ctx),7);
+ assert.equal(vm.runInContext('state.apu.projectQty',ctx),10);
  els.tabs.children[1].click();
  const ref=els.editor.querySelectorAll('select')[1];ref.value='concrete25';ref.onchange();
  const entries=els.editor.querySelectorAll('input');entries[1].value='12';entries[1].oninput();
