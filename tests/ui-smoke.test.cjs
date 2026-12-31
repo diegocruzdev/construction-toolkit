@@ -9,7 +9,7 @@ test('all six tabs render and APU can be imported into a local budget',()=>{
  }
  const els=Object.fromEntries(['title','intro','footer','repo','tabs','editor','output','language','mobile-result'].map(k=>[k,new El('div')]));
  const mem=new Map();
- const ctx=vm.createContext({Toolkit:require('../calc.js'),MaterialCatalog:require('../catalog.js'),Budget:require('../budget.js'),document:{body:new El('body'),documentElement:{},getElementById:k=>els[k],createElement:t=>new El(t)},localStorage:{getItem:k=>mem.get(k)||null,setItem:(k,v)=>mem.set(k,v)},window:{confirm:()=>true,alert:()=>{}},console});
+ const ctx=vm.createContext({Toolkit:require('../calc.js'),MaterialCatalog:require('../catalog.js'),Budget:require('../budget.js'),document:{body:new El('body'),documentElement:{},getElementById:k=>els[k]||els.editor.querySelectorAll('button').find(x=>x.id===k),createElement:t=>new El(t)},localStorage:{getItem:k=>mem.get(k)||null,setItem:(k,v)=>mem.set(k,v)},window:{confirm:()=>true,alert:()=>{}},console});
  const source=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8').match(/<script>\s*([\s\S]*?)<\/script>/)[1];
  vm.runInContext(source,ctx);
  assert.equal(els.tabs.children.length,6);
@@ -41,6 +41,22 @@ test('all six tabs render and APU can be imported into a local budget',()=>{
  els.editor.querySelectorAll('button').find(b=>b.textContent==='Limpiar').click();
  assert.ok(vm.runInContext('Number.isNaN(state.wall.length)',ctx));
  assert.equal(els['mobile-result'].hidden,true);
+ vm.runInContext("Object.assign(state.wall,{length:12.4,height:2.6,pieceLength:39,pieceHeight:19,thickness:12});calculate()",ctx);
+ els.editor.querySelectorAll('button').find(b=>b.textContent==='Sumar muro y calcular otro').click();
+ assert.equal(vm.runInContext('wallList.length',ctx),1);
+ assert.ok(vm.runInContext('Number.isNaN(state.wall.length)',ctx));
+ assert.equal(vm.runInContext('state.wall.pieceLength',ctx),39);
+ vm.runInContext("Object.assign(state.wall,{length:8.98,height:2.6});calculate()",ctx);
+ els.editor.querySelectorAll('button').find(b=>b.textContent==='Sumar muro y calcular otro').click();
+ assert.equal(vm.runInContext('Toolkit.summarizeWalls(wallList).pieces',ctx),731);
+ assert.equal(JSON.parse(mem.get('construction-toolkit-walls-v1')).length,2);
+ els.output.querySelectorAll('button').find(b=>b.textContent==='Editar').click();
+ vm.runInContext("state.wall.length=10;calculate()",ctx);
+ els.editor.querySelectorAll('button').find(b=>b.textContent==='Guardar cambios del muro').click();
+ assert.equal(vm.runInContext('wallList.length',ctx),2);
+ assert.equal(vm.runInContext('wallList[0].wall.length',ctx),10);
+ els.output.querySelectorAll('button').find(b=>b.textContent==='Quitar muro').click();
+ assert.equal(vm.runInContext('wallList.length',ctx),1);
  for(let i=0;i<6;i++){els.tabs.children[i].click();assert.ok(els.output.children.length>0);}
  vm.runInContext("mode='apu';state.apu.name='Muro';state.apu.projectQty=3;state.apu.items=[{name:'Block',category:'material',unit:'pza',qty:2,price:50}];render();addApuToBudget(Toolkit.apu(state.apu.items,state.apu,state.apu.projectQty))",ctx);
  const saved=JSON.parse(mem.get('construction-toolkit-projects-v1'));
