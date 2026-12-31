@@ -2,7 +2,7 @@
 
 Free, open-source quantity takeoff and unit price analysis tools for architects, contractors and architecture students. Herramientas gratuitas de cuantificación de obra y análisis de precios unitarios (APU).
 
-## v0.7
+## v0.8
 
 - Español / English. Responsive workspace with mobile-first forms, live result summary, reset per calculator, clear unit/cost breakdown and category-filtered catalog.
 - Masonry: gross/net wall area, disjoint deductions for openings, columns and beams, real unit dimensions and joint width, rounded purchase quantities, geometric wet mortar estimate.
@@ -11,6 +11,12 @@ Free, open-source quantity takeoff and unit price analysis tools for architects,
 - Unit pricing: editable material, labor, equipment and other resources, per-work-unit quantities and costs, overhead, profit, optional tax, project total, transfer quantities from calculators.
 - Currency selector (labels only; no exchange rate conversion). Prices are supplied by the user.
 - Print/save as PDF using the browser print dialog.
+
+## Multiple walls / Muros acumulados
+
+- Add each independently calculated wall to a running total; the next wall starts with blank length and height and retains user-entered unit dimensions, waste and prices.
+- Each saved wall can be edited or removed. Totals sum rounded purchase quantities, net areas and wet mortar estimates; different unit sizes are listed separately, and monetary totals are not mixed across currencies.
+- Saved walls are stored in this browser only. The current draft is not counted until added. Missing prices are identified as partial costs.
 
 ## Simple masonry calculator / Muros y blocks
 

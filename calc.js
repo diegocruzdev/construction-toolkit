@@ -63,5 +63,19 @@
     checked([direct,indirect,profit,subtotal,tax,unit,total]);
     return {lines,direct,indirect,profit,subtotal,tax,unit,total};
   }
-  return {openingsArea,masonry,concrete,surface,apu};
+  function summarizeWalls(entries) {
+    const result={count:entries.length,pieces:0,net:0,mortar:0,groups:[],costs:[]};
+    const groups=new Map(),costs=new Map();
+    for(const entry of entries){
+      const v=entry.wall,r=masonry(v);
+      const key=[v.pieceLength,v.pieceHeight,v.thickness].join('×');
+      if(!groups.has(key))groups.set(key,{length:v.pieceLength,height:v.pieceHeight,thickness:v.thickness,pieces:0});
+      groups.get(key).pieces+=r.pieces;
+      if(!costs.has(entry.currency))costs.set(entry.currency,{currency:entry.currency,amount:0,partial:false,priced:false});
+      const c=costs.get(entry.currency);c.amount+=r.cost;c.priced||=v.piecePrice>0||v.mortarPrice>0;c.partial||=v.piecePrice===0||(r.mortar>0&&v.mortarPrice===0);
+      result.pieces+=r.pieces;result.net+=r.net;result.mortar+=r.mortar;
+    }
+    result.groups=[...groups.values()];result.costs=[...costs.values()];checked([result.pieces,result.net,result.mortar,...result.costs.map(c=>c.amount)]);return result;
+  }
+  return {openingsArea,masonry,concrete,surface,apu,summarizeWalls};
 });
