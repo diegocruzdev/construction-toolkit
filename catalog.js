@@ -81,5 +81,14 @@ hd('seal19','Sellador acrílico IMPAC 19 L','IMPAC acrylic primer 19 L','cubeta 
 {...hd("hd433655","Ladrillo hueco Novaceramic 10 × 20 × 33 cm","Novaceramic hollow brick 10 × 20 × 33 cm","pza","unit",13.2,"p/novaceramic-ladrillo-10-20-x-10-cm-hueco-nbh2010-433655","coapa"),masonry:true},
 {...hd("hd139119","Novablock hueco 12 × 20 × 33 cm","Novablock hollow 12 × 20 × 33 cm","pza","unit",15.4,"p/novaceramic-novablock-hueco-12-20-x-12-x-33-hueco-nbh2012-139119","coapa"),masonry:true},
 hd("hd230912","Tarima Multex 224 pzas","Multex 224-unit pallet","tarima 224 pzas","224-unit pallet",2032,"p/tarima-224pz-multex-12x12x24-230912","coapa"),
-hd("hd230913","Tarima Vintex 224 pzas","Vintex 224-unit pallet","tarima 224 pzas","224-unit pallet",2109,"p/tarima-224pz-vintex-12x12x24-230913","coapa")
+hd("hd230913","Tarima Vintex 224 pzas","Vintex 224-unit pallet","tarima 224 pzas","224-unit pallet",2109,"p/tarima-224pz-vintex-12x12x24-230913","coapa"),
+hd('dryBoard','Panel de yeso ligero Panel Rey 1/2″','Panel Rey lightweight gypsum board 1/2″','pza','unit',217,'p/panel-rey-panel-de-yeso-ligero-para-muros-y-cielos-interior-1-2-light-rey-103065'),
+hd('dryMold','Panel USG antimoho 1/2″ 1.22 × 2.44 m','USG mold-resistant board 1/2″ 1.22 × 2.44 m','pza','unit',429,'p/usg-panel-de-yeso-anti-moho-para-muros-y-plafones-interior-1-2-x-122-x-244-m-tbam13244-808739'),
+hd('dryTypeX','Panel USG Firecode tipo X 5/8″ 1.22 × 2.44 m','USG Firecode type X board 5/8″ 1.22 × 2.44 m','pza','unit',424,'p/usg-tablaroca-firecode-tipo-x-159mm-5-8-122m-x-244m-tbfx15244-932248'),
+hd('dryStud244','Poste Perfirey calibre 26, 6.35 cm × 2.44 m','Perfirey 26-ga stud 6.35 cm × 2.44 m','pza','unit',59,'p/poste-para-estructura-de-muros-interiores-lamina-galvanizada-635-cm-x-244-m-poste-metalico-perfirey-calibre-26-de-635-cm-x-2-376228?storeId=10351'),
+hd('dryStud305','Poste Perfirey calibre 26, 6.35 cm × 3.05 m','Perfirey 26-ga stud 6.35 cm × 3.05 m','pza','unit',74,'p/poste-metalico-para-soporte-de-muros-interiores-lamina-galvanizada-635-cm-x-305-m-poste-metalico-perfirey-calibre-26-de-635-cm-x-3-704161?storeId=10351'),
+hd('dryTrack','Canal de amarre ligero 6.35 × 2.38 cm × 3.05 m','Light gauge track 6.35 × 2.38 cm × 3.05 m','pza','unit',75,'es-es/p/perfil-canal-de-amarre-ligero-plata-635-x-238-x-305-cm-cng04-442983'),
+hd('dryScrews','Tornillos Hillman para panel #6 × 1-1/8″','Hillman drywall screws #6 × 1-1/8″','caja 500 pzas','500-unit box',95,'p/hillman-tornillos-phillips-negro-6-x-1-1-8-tablaroca-paquete-de-500-piezas-48976-139502'),
+hd('dryTape','Cinta de papel para juntas 5.08 cm × 76.25 m','Paper joint tape 5.08 cm × 76.25 m','rollo 76.25 m','76.25 m roll',109,'p/cinta-papel-para-juntas-de-yeso-refuerzo-de-uniones-508-cm-x-7625-m-343956-343956'),
+hd('dryCompound','Compuesto USG para juntas, pasta premezclada','USG premixed joint compound','caja 21.8 kg','21.8 kg box',507,'p/usg-compuesto-para-juntas-panel-de-yeso-multiuso-blanco-caja-218-kg-adrm21800-122605?storeId=10351')
 ]};});
