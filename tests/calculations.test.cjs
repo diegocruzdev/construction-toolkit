@@ -50,3 +50,22 @@ test('specialty panel takeoff uses real area without interior framing assumption
  assert.equal(r.panels,4);assert.equal(r.area,10);assert.equal(r.studs,undefined);assert.equal(r.compound,undefined);
  assert.throws(()=>panelTakeoff({length:4,height:2.5,faces:1,panelWidth:1.15,panelHeight:2.44,waste:5,openings:10}));
 });
+
+const {workTakeoff}=require('../calc.js');
+const work={count:1,waste:0,price:0,excluded:0};
+test('work quantities for foundations and circular elements',()=>{
+ near(workTakeoff({...work,shape:'volume',length:1.2,width:1.2,depth:.3,count:4}).qty,1.728);
+ near(workTakeoff({...work,shape:'cylinder',length:2,diameter:.5}).qty,Math.PI*.125);
+ near(workTakeoff({...work,shape:'weight',length:12,massPerM:.56,count:2}).qty,13.44);
+});
+test('work quantities for installation stock, flooring and opening counts',()=>{
+ assert.equal(workTakeoff({...work,shape:'stock',length:11,stockLength:3}).qty,4);
+ assert.equal(workTakeoff({...work,shape:'box',length:4,width:3,coverage:1.44,waste:10}).qty,10);
+ assert.equal(workTakeoff({...work,shape:'tile',length:4,width:3,tileLength:60,tileWidth:60}).qty,34);
+ const opening=workTakeoff({...work,shape:'opening',length:2.1,width:.9,count:3});
+ assert.equal(opening.qty,3);near(opening.area,5.67);
+ assert.equal(workTakeoff({...work,shape:'paint',length:4,width:3,coverage:10,coats:2}).qty,3);
+});
+test('work quantities reject invalid fields, exclusions and nonintegral counts',()=>{
+ for(const patch of [{count:1.5},{waste:-1},{coverage:0},{excluded:12},{width:0}])assert.throws(()=>workTakeoff({...work,shape:'box',length:4,width:3,coverage:1.44,...patch}));
+});
