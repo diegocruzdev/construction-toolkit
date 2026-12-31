@@ -39,6 +39,27 @@
     checked([gross,net,basePieces,pieces,mortarBase,mortar,cost]);
     return {gross,net,basePieces,pieces,mortarBase,mortar,cost};
   }
+  // Preliminary takeoff for a straight, non-loadbearing interior partition, one layer per face.
+  function drywall(v) {
+    requireAll([v.length,v.height,v.panelWidth,v.panelHeight,v.studLength,v.trackLength,v.studSpacing],positive,'dimensions');
+    checked([v.openings,v.waste,v.extraStuds,v.extraTrack]);
+    if (![1,2].includes(v.faces) || !Number.isSafeInteger(v.extraStuds) || v.studSpacing>61) throw new Error('drywallRange');
+    if(v.studLength<v.height) throw new Error('studLengthError');
+    const gross=v.length*v.height, net=gross-v.openings;
+    if(!(net>0)) throw new Error('net');
+    const area=net*v.faces, factor=1+v.waste/100;
+    const round=x=>Math.ceil(x-1e-9);
+    const panels=round(area*factor/(v.panelWidth*v.panelHeight));
+    const studs=round((round(v.length/(v.studSpacing/100))+1+v.extraStuds)*factor);
+    const trackMeters=2*v.length+v.extraTrack, tracks=round(trackMeters*factor/v.trackLength);
+    const spacingFactor=61/v.studSpacing;
+    // Approximate USG manual consumption at 61 cm, scaled for covered faces and closer studs.
+    const panelScrews=round(area*12*spacingFactor*factor);
+    const frameScrews=round(gross*10*spacingFactor*factor);
+    const tape=area*1.05*factor, compound=area*.9*factor;
+    checked([gross,net,area,panels,studs,trackMeters,tracks,panelScrews,frameScrews,tape,compound]);
+    return {gross,net,area,panels,studs,trackMeters,tracks,panelScrews,frameScrews,tape,compound};
+  }
   function concrete(v) {
     requireAll([v.length,v.width,v.depth,v.count],positive,'dimensions');
     if (!Number.isInteger(v.count)) throw new Error('count');
@@ -77,5 +98,5 @@
     }
     result.groups=[...groups.values()];result.costs=[...costs.values()];checked([result.pieces,result.net,result.mortar,...result.costs.map(c=>c.amount)]);return result;
   }
-  return {openingsArea,masonry,concrete,surface,apu,summarizeWalls};
+  return {openingsArea,masonry,drywall,concrete,surface,apu,summarizeWalls};
 });
