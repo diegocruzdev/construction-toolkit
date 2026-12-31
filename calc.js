@@ -70,6 +70,38 @@
     checked([gross,net,area,panels,studs,trackMeters,tracks,panelScrews,frameScrews,tape,compound]);
     return {gross,net,area,panels,studs,trackMeters,tracks,panelScrews,frameScrews,tape,compound};
   }
+  // Geometry and purchase quantities only. All dimensions and specification inputs are supplied by the user.
+  function workTakeoff(v) {
+    requireAll([v.count],positive,'dimensions');
+    if(!Number.isSafeInteger(v.count))throw new Error('count');
+    checked([v.waste,v.price]);
+    const pos=(...x)=>requireAll(x,positive,'dimensions');
+    const f=1+v.waste/100, ceil=x=>Math.ceil(x-1e-9);
+    let net,qty,unit,area;
+    switch(v.shape){
+      case 'volume':pos(v.length,v.width,v.depth);net=v.length*v.width*v.depth*v.count;qty=net*f;unit='m³';break;
+      case 'cylinder':pos(v.length,v.diameter);net=Math.PI*(v.diameter/2)**2*v.length*v.count;qty=net*f;unit='m³';break;
+      case 'area':case 'box':case 'tile':case 'paint':
+        pos(v.length,v.width);checked([v.excluded]);net=v.length*v.width*v.count-v.excluded;if(!(net>0))throw new Error('net');
+        if(v.shape==='area'){qty=net*f;unit='m²'}
+        if(v.shape==='box'){pos(v.coverage);qty=ceil(net*f/v.coverage);unit='box'}
+        if(v.shape==='tile'){pos(v.tileLength,v.tileWidth);qty=ceil(net*f/(v.tileLength*v.tileWidth/10000));unit='pieces'}
+        if(v.shape==='paint'){pos(v.coverage,v.coats);if(!Number.isSafeInteger(v.coats))throw new Error('count');qty=ceil(net*v.coats*f/v.coverage);unit='package'}
+        break;
+      case 'linear':case 'stock':case 'weight':
+        pos(v.length);net=v.length*v.count;
+        if(v.shape==='linear'){qty=net*f;unit='m'}
+        if(v.shape==='stock'){pos(v.stockLength);qty=ceil(net*f/v.stockLength);unit='pieces'}
+        if(v.shape==='weight'){pos(v.massPerM);qty=net*v.massPerM*f;unit='kg'}
+        break;
+      case 'opening':pos(v.length,v.width);area=v.length*v.width*v.count;net=v.count;qty=ceil(net*f);unit='pieces';break;
+      case 'unit':net=v.count;qty=ceil(net*f);unit='pieces';break;
+      default:throw new Error('invalid');
+    }
+    const cost=qty*v.price;
+    checked([net,qty,cost]);if(area!==undefined)checked([area]);
+    return {net,qty,unit,cost,area};
+  }
   function concrete(v) {
     requireAll([v.length,v.width,v.depth,v.count],positive,'dimensions');
     if (!Number.isInteger(v.count)) throw new Error('count');
@@ -108,5 +140,5 @@
     }
     result.groups=[...groups.values()];result.costs=[...costs.values()];checked([result.pieces,result.net,result.mortar,...result.costs.map(c=>c.amount)]);return result;
   }
-  return {openingsArea,masonry,panelTakeoff,drywall,concrete,surface,apu,summarizeWalls};
+  return {openingsArea,masonry,panelTakeoff,drywall,workTakeoff,concrete,surface,apu,summarizeWalls};
 });
