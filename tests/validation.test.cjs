@@ -43,7 +43,7 @@ test('calculation procedures are rendered in both languages and trust section is
  const ctx=vm.createContext({Toolkit:C,MaterialCatalog:require('../catalog.js'),Budget:B,document:{body:new El('body'),documentElement:{},getElementById:k=>els[k]||els.editor.querySelectorAll('button').find(x=>x.id===k),createElement:t=>new El(t)},localStorage:{getItem:()=>null,setItem(){}},window:{confirm:()=>true,alert:()=>{}},console});
  const source=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8').match(/<script>\s*([\s\S]*?)<\/script>/)[1];vm.runInContext(source,ctx);
  const text=el=>[el.textContent,...el.children.map(x=>x instanceof El?text(x):x)].join(' ');
- vm.runInContext('Object.assign(state.wall,{length:9,height:2.6,pieceLength:39,pieceHeight:19,thickness:12});calculate()',ctx);
+ vm.runInContext('mode="wall";render();Object.assign(state.wall,{length:9,height:2.6,pieceLength:39,pieceHeight:19,thickness:12});calculate()',ctx);
  assert.match(text(els.output),/Ver procedimiento de cálculo/);assert.match(text(els.output),/307?\.125|308/);assert.match(text(els.trust),/Reportar un error/);
  vm.runInContext("lang='en';render()",ctx);assert.match(text(els.output),/View calculation steps/);assert.match(text(els.trust),/Report a bug/);
  vm.runInContext("mode='foundation';render();Object.assign(state.foundation.rows[0],{length:1,width:1,depth:.3,count:4,waste:5,price:2500});calculate()",ctx);
