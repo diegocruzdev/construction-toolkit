@@ -2,7 +2,7 @@
 
 Free, open-source quantity takeoff and unit price analysis tools for architects, contractors and architecture students. Herramientas gratuitas de cuantificación de obra y análisis de precios unitarios (APU).
 
-## v0.8
+## v0.9
 
 - Español / English. Responsive workspace with mobile-first forms, live result summary, reset per calculator, clear unit/cost breakdown and category-filtered catalog.
 - Masonry: gross/net wall area, disjoint deductions for openings, columns and beams, real unit dimensions and joint width, rounded purchase quantities, geometric wet mortar estimate.
@@ -24,7 +24,7 @@ The default calculator now asks for wall length, wall height, actual masonry uni
 
 - Doors and windows: add each group by width, height and count, or enter a total area directly. Only the selected method is deducted.
 - Advanced settings: manually exclude columns/castillos and beams/dalas, adjust mortar settings, and change currency.
-- No predefined unit sizes. Wall and piece dimensions start empty; enter actual dimensions without joints. Concrete and surface dimensions also start empty. The joint width and waste defaults remain editable.
+- The wall estimator starts with blank dimensions; choose a catalog masonry unit to load editable reference dimensions, or enter your own. The 40 × 20 cm concrete modules use a clearly marked 39 × 19 cm illustrative unit (verify actual size). Concrete and surface dimensions also start empty. The joint width and waste defaults remain editable.
 - If no unit or mortar price is provided, the calculator indicates that a price is needed instead of suggesting a zero-cost estimate.
 
 ## Projects and budgets / Proyectos y presupuestos
@@ -35,6 +35,12 @@ The default calculator now asks for wall length, wall height, actual masonry uni
 - Projects are saved in browser local storage when valid, without a remote account. Export a JSON backup and restore it when moving devices or clearing browser data. Restoring replaces the current project collection after confirmation.
 - Export a UTF-8 semicolon-delimited CSV for Excel (not a native XLSX file), or print/save the budget summary as PDF through the browser.
 - No currency conversion, multi-user synchronization, or server storage.
+
+## Material selection / Selección de materiales
+
+- 29 masonry reference options from Home Depot Mexico retail and Pro plus the existing local traditional brick reference. Includes concrete, clay, thermal and AAC units. Each links to its source; listings are not a live inventory. Commercial dimensions are ordered width × height × length; all calculation fields can be edited. The nominal concrete module uses an explicitly estimated 39 × 19 cm face with a 1 cm joint.
+- APU selection supports every priced catalog entry, retaining sale units. Concrete, mortar and finishes can use applicable package prices only with a user-entered real yield (liters of prepared mix per bag or finished m² per pail); missing yield means no computed unit price. Reference package prices are MXN and never automatically converted.
+- Retail price references in the new options are indicative listings in the Coapa/CDMX location context, not guaranteed stock or quote. Pro-only sizes do not automatically import a price.
 
 ## CDMX reference catalog / Catálogo tentativo
 

@@ -19,6 +19,11 @@ test('all six tabs render and APU can be imported into a local budget',()=>{
  assert.equal(els.editor.querySelectorAll('input').filter(x=>x.value==='').length,5);
  assert.ok(!('preset' in vm.runInContext('state.wall',ctx)));
  assert.equal(els.output.children[1].textContent,'Introduce las medidas para calcular.');
+ vm.runInContext("choosePiece('hd702791')",ctx);
+ assert.deepEqual(Array.from(vm.runInContext('[state.wall.pieceLength,state.wall.pieceHeight,state.wall.thickness,state.wall.joint,state.wall.piecePrice]',ctx)),[39,19,12,1,15]);
+ vm.runInContext("choosePiece('hd301004')",ctx);
+ assert.deepEqual(Array.from(vm.runInContext('[state.wall.pieceLength,state.wall.pieceHeight,state.wall.thickness,state.wall.joint,state.wall.piecePrice]',ctx)),[61,20,15,.2,0]);
+ vm.runInContext("choosePiece('custom');state.wall.joint=1",ctx);
  vm.runInContext("Object.assign(state.wall,{length:9,height:2.6,pieceLength:39,pieceHeight:19,thickness:12});calculate()",ctx);
  assert.equal(vm.runInContext('Toolkit.masonry(state.wall).pieces',ctx),308);
  assert.equal(els['mobile-result'].hidden,false);
@@ -30,9 +35,9 @@ test('all six tabs render and APU can be imported into a local budget',()=>{
  const search=els.editor.querySelector('input');search.value='alambron';search.oninput({target:search});
  assert.equal(els.editor.querySelectorAll('article').length,1);
  search.value='';filter.value='masonry';filter.onchange();
- assert.equal(els.editor.querySelectorAll('article').length,4);
+ assert.equal(els.editor.querySelectorAll('article').length,19);
  els.editor.querySelectorAll('button').find(b=>b.textContent==='Usar precio en muros').click();
- assert.equal(vm.runInContext('state.wall.piecePrice',ctx),17.42);
+ assert.equal(vm.runInContext('state.wall.piecePrice',ctx),15);
  assert.deepEqual(Array.from(vm.runInContext('[state.wall.length,state.wall.height,state.wall.pieceLength,state.wall.pieceHeight,state.wall.thickness]',ctx)),[9,2.6,39,19,12]);
  vm.runInContext("state.wall.openingRows=[{type:'door',width:.9,height:2.1,count:1}];calculate()",ctx);
  assert.ok(Math.abs(vm.runInContext('state.wall.openings',ctx)-1.89)<1e-9);
@@ -58,6 +63,14 @@ test('all six tabs render and APU can be imported into a local budget',()=>{
  els.output.querySelectorAll('button').find(b=>b.textContent==='Quitar muro').click();
  assert.equal(vm.runInContext('wallList.length',ctx),1);
  for(let i=0;i<6;i++){els.tabs.children[i].click();assert.ok(els.output.children.length>0);}
+ els.tabs.children[1].click();
+ const ref=els.editor.querySelectorAll('select')[1];ref.value='concrete25';ref.onchange();
+ const entries=els.editor.querySelectorAll('input');entries[1].value='12';entries[1].oninput();
+ assert.equal(vm.runInContext('state.concrete.price',ctx),12000);
+ els.tabs.children[3].click();
+ const catalogSelector=els.editor.querySelectorAll('select')[1];catalogSelector.value='rebar3';catalogSelector.onchange();
+ els.editor.querySelectorAll('button').find(b=>b.textContent==='Agregar material seleccionado').click();
+ assert.equal(vm.runInContext('state.apu.items.at(-1).unit',ctx),'tonelada');
  vm.runInContext("mode='apu';state.apu.name='Muro';state.apu.projectQty=3;state.apu.items=[{name:'Block',category:'material',unit:'pza',qty:2,price:50}];render();addApuToBudget(Toolkit.apu(state.apu.items,state.apu,state.apu.projectQty))",ctx);
  const saved=JSON.parse(mem.get('construction-toolkit-projects-v1'));
  assert.equal(saved.projects.length,1);assert.equal(saved.projects[0].lines[0].price,100);assert.equal(saved.projects[0].lines[0].qty,3);assert.equal(saved.projects[0].lines[0].apu.items.length,1);

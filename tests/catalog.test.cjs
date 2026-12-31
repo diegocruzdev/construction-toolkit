@@ -12,3 +12,11 @@ test('masonry price references preserve expected unit of sale',()=>{
 test('mortar bag is never labeled as wet mortar volume',()=>assert.equal(catalog.entries.find(x=>x.id==='mortar').unitEs,'saco 50 kg'));
 
 test('steel price references remain in metric tonnes',()=>{for(const x of catalog.entries.filter(x=>x.piecesPerTon)){assert.equal(x.unitEs,'tonelada');assert.ok(x.piecesPerTon>0);}});
+
+test('masonry presets have distinct ids, positive editable dimensions and verifiable references',()=>{
+ assert.equal(catalog.pieces.length,29);
+ assert.equal(new Set(catalog.pieces.map(x=>x.id)).size,catalog.pieces.length);
+ for(const p of catalog.pieces){for(const x of [p.pieceLength,p.pieceHeight,p.thickness,p.joint])assert.ok(x>0);assert.equal(new URL(p.url).protocol,'https:');if(p.priceRef)assert.equal(catalog.entries.find(x=>x.id===p.priceRef).unitEs,'pza');}
+ assert.equal(catalog.pieces.find(p=>p.id==='hd702791').basis,'module');
+ assert.equal(catalog.pieces.find(p=>p.id==='hd301004').joint,.2);
+});

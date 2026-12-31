@@ -68,8 +68,8 @@
     const groups=new Map(),costs=new Map();
     for(const entry of entries){
       const v=entry.wall,r=masonry(v);
-      const key=[v.pieceLength,v.pieceHeight,v.thickness].join('×');
-      if(!groups.has(key))groups.set(key,{length:v.pieceLength,height:v.pieceHeight,thickness:v.thickness,pieces:0});
+      const key=[v.pieceType||'custom',v.pieceLength,v.pieceHeight,v.thickness].join('×');
+      if(!groups.has(key))groups.set(key,{pieceType:v.pieceType||'custom',length:v.pieceLength,height:v.pieceHeight,thickness:v.thickness,pieces:0});
       groups.get(key).pieces+=r.pieces;
       if(!costs.has(entry.currency))costs.set(entry.currency,{currency:entry.currency,amount:0,partial:false,priced:false});
       const c=costs.get(entry.currency);c.amount+=r.cost;c.priced||=v.piecePrice>0||v.mortarPrice>0;c.partial||=v.piecePrice===0||(r.mortar>0&&v.mortarPrice===0);
