@@ -2,9 +2,9 @@
 
 Free, open-source quantity takeoff and unit price analysis tools for architects, contractors and architecture students. Herramientas gratuitas de cuantificación de obra y análisis de precios unitarios (APU).
 
-## v0.6
+## v0.7
 
-- Español / English. Responsive web interface.
+- Español / English. Responsive workspace with mobile-first forms, live result summary, reset per calculator, clear unit/cost breakdown and category-filtered catalog.
 - Masonry: gross/net wall area, disjoint deductions for openings, columns and beams, real unit dimensions and joint width, rounded purchase quantities, geometric wet mortar estimate.
 - Concrete: rectangular volume, repeated elements, waste and price.
 - Finishes: net surface, waste and price.
