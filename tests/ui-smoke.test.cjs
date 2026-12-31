@@ -13,6 +13,7 @@ test('all seven tabs render and APU can be imported into a local budget',()=>{
  const source=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8').match(/<script>\s*([\s\S]*?)<\/script>/)[1];
  vm.runInContext(source,ctx);
  assert.equal(els.tabs.children.length,7);
+ const go=k=>vm.runInContext('mode='+JSON.stringify(k)+';render()',ctx);
  assert.equal(els.editor.querySelectorAll('details').length,2);
  assert.ok(els.editor.querySelectorAll('details').every(x=>x.open===false));
  assert.ok(vm.runInContext("['length','height','pieceLength','pieceHeight','thickness'].every(k=>Number.isNaN(state.wall[k]))",ctx));
@@ -28,7 +29,7 @@ test('all seven tabs render and APU can be imported into a local budget',()=>{
  assert.equal(vm.runInContext('Toolkit.masonry(state.wall).pieces',ctx),308);
  assert.equal(els['mobile-result'].hidden,false);
  assert.equal(els['mobile-result'].children[0].textContent,'308 piezas');
- els.tabs.children[4].click();
+ go('catalog');
  const filter=els.editor.querySelectorAll('select')[0];
  filter.value='steel';filter.onchange();
  assert.equal(els.editor.querySelectorAll('article').length,7);
@@ -62,8 +63,8 @@ test('all seven tabs render and APU can be imported into a local budget',()=>{
  assert.equal(vm.runInContext('wallList[0].wall.length',ctx),10);
  els.output.querySelectorAll('button').find(b=>b.textContent==='Quitar muro').click();
  assert.equal(vm.runInContext('wallList.length',ctx),1);
- for(let i=0;i<7;i++){els.tabs.children[i].click();assert.ok(els.output.children.length>0);}
- els.tabs.children[6].click();
+ for(const k of ['foundation','structure','installations','finish','wall','concrete','surface','drywall','apu','catalog','budget']){go(k);assert.ok(els.output.children.length>0);}
+ go('drywall');
  assert.equal(els.output.children[1].textContent,'Introduce las medidas para calcular.');
  vm.runInContext("Object.assign(state.drywall,{length:4,height:2.5});calculate()",ctx);
  assert.equal(els['mobile-result'].children[0].textContent,'8 piezas');
@@ -72,7 +73,7 @@ test('all seven tabs render and APU can be imported into a local budget',()=>{
  assert.equal(vm.runInContext('state.apu.items.length',ctx),7);
  assert.equal(vm.runInContext('state.apu.projectQty',ctx),10);
  assert.equal(vm.runInContext('state.apu.items[0].price',ctx),217);
- els.tabs.children[6].click();
+ go('drywall');
  const presets=els.editor.querySelectorAll('select')[0];
  assert.equal(presets.children.length,19);
  presets.value='dryCovintec2';presets.onchange();
@@ -83,21 +84,41 @@ test('all seven tabs render and APU can be imported into a local budget',()=>{
  els.output.querySelectorAll('button').find(b=>b.textContent==='Enviar cantidades a APU').click();
  assert.equal(vm.runInContext('state.apu.items.length',ctx),1);
  assert.equal(vm.runInContext('state.apu.items[0].price',ctx),945);
- els.tabs.children[6].click();
+ go('drywall');
  const unavailable=els.editor.querySelectorAll('select')[0];unavailable.value='dryTypeX12';unavailable.onchange();
  assert.ok(els.editor.querySelectorAll('p').some(p=>p.textContent.includes('Sin precio verificado')));
  els.output.querySelectorAll('button').find(b=>b.textContent==='Enviar cantidades a APU').click();
  assert.equal(vm.runInContext('state.apu.items[0].price',ctx),0);
- els.tabs.children[6].click();
+ go('drywall');
  const custom=els.editor.querySelectorAll('select')[0];custom.value='custom';custom.onchange();
  assert.ok(vm.runInContext('Number.isNaN(state.drywall.panelWidth)',ctx));
  assert.equal(els['mobile-result'].hidden,true);
 
- els.tabs.children[1].click();
+ els.tabs.children[0].click();
+ assert.equal(vm.runInContext('mode',ctx),'foundation');
+ vm.runInContext("Object.assign(state.foundation.rows[0],{length:1.2,width:1.2,depth:.3,count:4});calculate()",ctx);
+ assert.ok(els.output.querySelectorAll('p').some(x=>x.textContent==='1.728 m³'));
+ els.editor.querySelectorAll('button').find(b=>b.textContent==='Agregar otro elemento').click();
+ vm.runInContext("Object.assign(state.foundation.rows[1],{length:1,width:1,depth:.3,count:2});calculate()",ctx);
+ assert.ok(els.output.querySelectorAll('span').some(x=>x.textContent==='2.328 m³'));
+ els.output.querySelectorAll('button').find(b=>b.textContent==='Enviar cantidades a APU').click();
+ assert.equal(vm.runInContext('state.apu.items.length',ctx),2);
+ els.tabs.children[2].click();assert.equal(vm.runInContext('mode',ctx),'installations');
+ vm.runInContext("Object.assign(state.installations.rows[0],{length:11,stockLength:3});calculate()",ctx);
+ assert.ok(els.output.querySelectorAll('p').some(x=>x.textContent==='4 piezas'));
+ const pipeSelect=els.editor.querySelectorAll('select').find(x=>x.children.some(o=>o.value==='instPvc2'));
+ pipeSelect.value='instPvc6';pipeSelect.onchange();
+ assert.equal(vm.runInContext('state.installations.rows[0].stockLength',ctx),6);
+ assert.equal(vm.runInContext('state.installations.rows[0].price',ctx),165);
+ assert.ok(els.output.querySelectorAll('p').some(x=>x.textContent==='2 piezas'));
+ els.tabs.children[3].click();assert.equal(vm.runInContext('mode',ctx),'finish');
+ vm.runInContext("Object.assign(state.finish.rows[0],{length:4,width:3,coverage:1.44,waste:10});calculate()",ctx);
+ assert.ok(els.output.querySelectorAll('p').some(x=>x.textContent==='10 cajas'));
+ go('concrete');
  const ref=els.editor.querySelectorAll('select')[1];ref.value='concrete25';ref.onchange();
  const entries=els.editor.querySelectorAll('input');entries[1].value='12';entries[1].oninput();
  assert.equal(vm.runInContext('state.concrete.price',ctx),12000);
- els.tabs.children[3].click();
+ go('apu');
  const catalogSelector=els.editor.querySelectorAll('select')[1];catalogSelector.value='rebar3';catalogSelector.onchange();
  els.editor.querySelectorAll('button').find(b=>b.textContent==='Agregar material seleccionado').click();
  assert.equal(vm.runInContext('state.apu.items.at(-1).unit',ctx),'tonelada');
